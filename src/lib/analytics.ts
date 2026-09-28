@@ -12,7 +12,10 @@ declare global {
   }
 }
 
-export function initGA4() {
+// Consent Mode v2: тег загружается всегда. До решения посетителя из региона,
+// где согласие обязательно, хранилища denied — Google получает только
+// обезличенные сигналы (без cookies). После решения вызывается updateConsent().
+export function initGA4(consentRequired: boolean) {
   if (typeof document === 'undefined') return;
   if (typeof window.gtag === 'function') return;
 
@@ -23,11 +26,12 @@ export function initGA4() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   } as (...args: unknown[]) => void;
+  const defaultState = consentRequired ? 'denied' : 'granted';
   window.gtag('consent', 'default', {
-    ad_storage: 'granted',
-    ad_user_data: 'granted',
-    ad_personalization: 'granted',
-    analytics_storage: 'granted',
+    ad_storage: defaultState,
+    ad_user_data: defaultState,
+    ad_personalization: defaultState,
+    analytics_storage: defaultState,
   });
   window.gtag('js', new Date());
   if (GA_ID) window.gtag('config', GA_ID);
@@ -37,6 +41,17 @@ export function initGA4() {
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`;
   document.head.appendChild(script);
+}
+
+export function updateConsent(granted: boolean) {
+  if (typeof window.gtag !== 'function') return;
+  const state = granted ? 'granted' : 'denied';
+  window.gtag('consent', 'update', {
+    ad_storage: state,
+    ad_user_data: state,
+    ad_personalization: state,
+    analytics_storage: state,
+  });
 }
 
 export function trackPageViewGA4(path: string) {
