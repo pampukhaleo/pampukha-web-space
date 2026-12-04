@@ -3,8 +3,8 @@
 
 import { writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { SERVICES } from '../src/data/services';
-import { CASES } from '../src/data/cases';
+import { SERVICES } from '../src/data/services.ts';
+import { CASES } from '../src/data/cases.ts';
 import {
   BASE_URL,
   HREFLANG,
@@ -13,12 +13,14 @@ import {
   contactPath,
   homePath,
   pricingPath,
+  privacyPath,
+  auditPath,
   servicePath,
   type Lang,
-} from '../src/lib/i18n-routes';
+} from '../src/lib/i18n-routes.ts';
 
 interface Entry {
-  /** path per language — used for both <loc> and hreflang alternates */
+  /** path per language â€” used for both <loc> and hreflang alternates */
   paths: Record<Lang, string>;
   changefreq: string;
   priority: string;
@@ -54,6 +56,16 @@ const entries: Entry[] = [
     changefreq: 'monthly',
     priority: '0.6',
   },
+  {
+    paths: Object.fromEntries(LANGS.map((l) => [l, privacyPath(l)])) as Record<Lang, string>,
+    changefreq: 'yearly',
+    priority: '0.3',
+  },
+  {
+    paths: Object.fromEntries(LANGS.map((l) => [l, auditPath(l)])) as Record<Lang, string>,
+    changefreq: 'monthly',
+    priority: '0.7',
+  },
 ];
 
 const urls = entries.flatMap((entry) =>
@@ -84,7 +96,7 @@ const sitemap = [
 
 writeFileSync(resolve('public/sitemap.xml'), sitemap);
 
-// '/' redirects to the default language — prerender it too so crawlers get real HTML.
+// '/' redirects to the default language â€” prerender it too so crawlers get real HTML.
 const routes = ['/', ...entries.flatMap((entry) => LANGS.map((lang) => entry.paths[lang]))];
 writeFileSync(resolve('prerender-routes.json'), `${JSON.stringify(routes, null, 2)}\n`);
 

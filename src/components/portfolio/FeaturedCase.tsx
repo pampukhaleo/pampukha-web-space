@@ -78,12 +78,14 @@ const FeaturedCase = ({ item, lang, onQuickPreview }: FeaturedCaseProps) => {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          <Button variant="outline" asChild>
-            <a href={item.liveUrl} target="_blank" rel="noopener noreferrer">
-              {copy.visitSite}
-              <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+          {item.liveUrl && (
+            <Button variant="outline" asChild>
+              <a href={item.liveUrl} target="_blank" rel="noopener noreferrer">
+                {copy.visitSite}
+                <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+          )}
           <Button variant="ghost" onClick={() => onQuickPreview(item)}>
             <Maximize2 className="mr-2 h-4 w-4" />
             {copy.quickPreview}

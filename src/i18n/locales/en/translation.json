@@ -6,15 +6,21 @@
     "contact": "Contact"
   },
   "hero": {
-    "title1": "Modern websites ",
+    "title1": "Website development ",
     "title2": "done for you",
-    "title3": " —",
-    "title4": "fast and affordable",
-    "price": "from $300",
-    "valueProposition": "Website + SEO + Ads",
-    "description": "I build modern websites for small businesses: a few design options to choose from, full SEO setup and help launching ads on Google and Facebook. Landing from $300, multi-page site from $500.",
-    "consultation": "Book a call",
-    "viewWork": "See my work"
+    "title3": " for service businesses",
+    "title4": "from $500, live in 10 days",
+    "price": "from $500",
+    "valueProposition": "Website + SEO + ads",
+    "description": "I build websites that take bookings: online scheduling, prices and analytics. Fixed price in the contract, 2–3 design options, 30 days of support after launch.",
+    "consultation": "Discuss the project",
+    "viewWork": "See case studies",
+    "trust": [
+      "6 countries in the portfolio",
+      "Fixed price in the contract",
+      "I reply within an hour"
+    ],
+    "niche": "Clinics · beauty salons · law firms · cleaning"
   },
   "about": {
     "title1": "About",
@@ -143,7 +149,7 @@
     "benefit2": "Your site is built to be found on Google",
     "benefit3": "I help with ads, not just the website",
     "benefit4": "I speak plain language, no jargon",
-    "benefit5": "Transparent pricing from $300",
+    "benefit5": "Transparent pricing from $500",
     "orderNow": "Order now"
   },
   "whyAiSpa": {
@@ -188,7 +194,7 @@
         "point1": "Site ready in days, not months",
         "point2": "Multiple design options to pick from",
         "point3": "Site, SEO and ads — from one person",
-        "point4": "Transparent pricing from $300"
+        "point4": "Transparent pricing from $500"
       }
     },
     "technicalBenefits": {
@@ -221,7 +227,7 @@
     "title2": "asked questions",
     "description": "Answers to the questions I get most often — about price, timing, design, SEO and ads.",
     "question1": "How much does a website cost?",
-    "answer1": "Landing page — from $300. Multi-page site — from $500. Basic SEO is included. I'll give you an exact price after a short free call once I understand the task.",
+    "answer1": "Landing page — from $500. Multi-page site — from $900. Basic SEO is included. I'll give you an exact price after a short free call once I understand the task.",
     "question2": "How long does it take?",
     "answer2": "A landing page usually takes from one week, a multi-page site from two. The exact timeline depends on the scope of work and how quickly you send materials.",
     "question3": "Do I get several design options?",

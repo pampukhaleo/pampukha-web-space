@@ -42,7 +42,7 @@ const PortfolioSection = () => {
   return (
     <section
       id="portfolio"
-      className="relative overflow-hidden bg-muted/30 px-4 py-16 md:py-24"
+        className="relative overflow-hidden bg-muted/30 px-4 py-12 md:py-16"
       role="main"
     >
       <div className="container relative z-10 mx-auto">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, Mail, Check } from 'lucide-react';
+import { MessageCircle, Mail, Check, Phone } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { ContactForm } from '@/components/contact/ContactForm';
@@ -11,7 +11,7 @@ import LangLayout from '@/components/LangLayout';
 import { UI } from '@/data/ui-copy';
 import { CONTACT_COPY } from '@/data/contact-copy';
 import { getService } from '@/data/services';
-import { trackTelegram } from '@/lib/analytics';
+import { PHONE_HREF, PHONE_DISPLAY, TELEGRAM, EMAIL, CONTACT_LABELS } from '@/lib/contacts';
 import {
   contactPath,
   homePath,
@@ -42,6 +42,7 @@ const META: Record<Lang, { title: string; description: string }> = {
 const ContactPage = ({ lang }: { lang: Lang }) => {
   const ui = UI[lang];
   const copy = CONTACT_COPY[lang];
+  const labels = CONTACT_LABELS[lang];
   const altPaths = Object.fromEntries(
     LANGS.map((l) => [l, contactPath(l)]),
   ) as Record<Lang, string>;
@@ -102,10 +103,19 @@ const ContactPage = ({ lang }: { lang: Lang }) => {
                 <div className="mb-5 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:gap-6">
                   <span className="inline-flex flex-wrap items-center gap-2">
                     <a
-                      href="https://t.me/leonforge"
+                      href={PHONE_HREF}
+                      className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors"
+                    >
+                      <Phone size={16} aria-hidden="true" />
+                      {PHONE_DISPLAY}
+                    </a>
+                    <span className="text-muted-foreground">— {labels.callNote}</span>
+                  </span>
+                  <span className="inline-flex flex-wrap items-center gap-2">
+                    <a
+                      href={TELEGRAM}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={trackTelegram}
                       className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors"
                     >
                       <MessageCircle size={16} aria-hidden="true" />
@@ -115,11 +125,11 @@ const ContactPage = ({ lang }: { lang: Lang }) => {
                   </span>
                   <span className="inline-flex flex-wrap items-center gap-2">
                     <a
-                      href="mailto:leonforge.com@gmail.com"
+                      href={`mailto:${EMAIL}`}
                       className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors"
                     >
                       <Mail size={16} aria-hidden="true" />
-                      leonforge.com@gmail.com
+                      {EMAIL}
                     </a>
                     <span className="text-muted-foreground">— {copy.emailNote}</span>
                   </span>

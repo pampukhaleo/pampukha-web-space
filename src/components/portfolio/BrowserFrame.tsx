@@ -5,14 +5,15 @@ interface BrowserFrameProps {
   src: string;
   alt: string;
   /** Full URL of the live site — the host is shown in the address bar. */
-  url: string;
+  url?: string;
   className?: string;
   imageClassName?: string;
   priority?: boolean;
   loading?: 'eager' | 'lazy';
 }
 
-const hostOf = (url: string) => {
+const hostOf = (url?: string) => {
+  if (!url) return '';
   try {
     return new URL(url).hostname.replace(/^www\./, '');
   } catch {

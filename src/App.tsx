@@ -17,6 +17,8 @@ import ServicePage from "./pages/ServicePage";
 import CasePage from "./pages/CasePage";
 import PricingPage from "./pages/PricingPage";
 import ContactPage from "./pages/ContactPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import AuditPage from "./pages/AuditPage";
 import NotFound from "./pages/NotFound";
 import { SERVICES } from "./data/services";
 import { CASES } from "./data/cases";
@@ -28,12 +30,15 @@ import {
   homePath,
   isLang,
   pricingPath,
+  privacyPath,
+  auditPath,
   servicePath,
   type Lang,
 } from "./lib/i18n-routes";
 import { ConsentProvider } from "./components/ConsentProvider";
 import { AnalyticsProvider } from "./components/AnalyticsProvider";
 import { ConsentBanner } from "./components/ConsentBanner";
+import MobileCTA from "./components/MobileCTA";
 
 // Import i18n configuration
 import "./i18n/i18n";
@@ -95,7 +100,7 @@ const RootHome = () => {
 
 
 const App = () => (
-  <ThemeProvider defaultTheme="dark" attribute="class">
+    <ThemeProvider defaultTheme="light" forcedTheme="light" attribute="class">
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
@@ -132,6 +137,22 @@ const App = () => (
               />
             ))}
 
+            {LANGS.map((lang) => (
+              <Route
+                key={`privacy-${lang}`}
+                path={privacyPath(lang)}
+                element={<PrivacyPage lang={lang} />}
+              />
+            ))}
+
+            {LANGS.map((lang) => (
+              <Route
+                key={`audit-${lang}`}
+                path={auditPath(lang)}
+                element={<AuditPage lang={lang} />}
+              />
+            ))}
+
             {LANGS.flatMap((lang) =>
               SERVICES.map((service) => (
                 <Route
@@ -154,6 +175,7 @@ const App = () => (
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+              <MobileCTA />
             </AnalyticsProvider>
           </BrowserRouter>
         </ConsentProvider>

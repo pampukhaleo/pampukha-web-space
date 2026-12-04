@@ -1,10 +1,9 @@
 
 import React, { useState } from 'react';
-import { Menu, X, Sun, Moon, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
-import { useTheme } from 'next-themes';
 import { useTranslation } from 'react-i18next';
+import { PHONE_HREF, PHONE_DISPLAY } from '@/lib/contacts';
 import LanguageSwitcher from './LanguageSwitcher';
 import {
   DropdownMenu,
@@ -26,14 +25,12 @@ import {
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, setTheme } = useTheme();
   const { i18n } = useTranslation();
 
   const current = i18n.language?.slice(0, 2);
   const lang: Lang = isLang(current) ? current : DEFAULT_LANG;
   const ui = UI[lang];
 
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
   const close = () => setIsMenuOpen(false);
 
   const links = [
@@ -46,7 +43,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-border">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         <Link to={homePath(lang)} className="flex items-center space-x-3" onClick={close}>
-          <img src="/leonforge_logo.png" alt="Leonforge" className="h-8 w-auto" />
+          <img src="/leonforge-logo-mark.png" alt="Leonforge" className="h-9 w-auto" />
           <span className="text-xl font-semibold text-foreground">LEONFORGE</span>
         </Link>
 
@@ -78,31 +75,25 @@ const Navbar = () => {
             </Link>
           ))}
 
-          <LanguageSwitcher />
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            className="text-muted-foreground hover:text-foreground"
-            aria-label="Toggle theme"
+          <a
+            href={PHONE_HREF}
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </Button>
+            <Phone size={15} aria-hidden="true" />
+            {PHONE_DISPLAY}
+          </a>
+
+          <LanguageSwitcher />
         </div>
 
         {/* Mobile menu button */}
         <div className="lg:hidden flex items-center space-x-4">
           <LanguageSwitcher />
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggleTheme}
-            className="text-muted-foreground hover:text-foreground"
-            aria-label="Toggle theme"
+          <button
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-foreground"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити меню'}
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </Button>
-          <button className="text-foreground" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
             {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -112,6 +103,15 @@ const Navbar = () => {
       {isMenuOpen && (
         <div className="lg:hidden bg-background border-t border-border py-4 px-4 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-4">
+            <a
+              href={PHONE_HREF}
+              onClick={close}
+              className="inline-flex items-center gap-2 text-base font-medium text-foreground"
+            >
+              <Phone size={16} aria-hidden="true" />
+              {PHONE_DISPLAY}
+            </a>
+            <div className="border-t border-border" />
             <p className="text-xs uppercase tracking-wider text-muted-foreground/60">{ui.services}</p>
             {SERVICES.map((service) => (
               <Link

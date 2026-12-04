@@ -5,31 +5,31 @@
 
 @layer base {
   :root {
-    /* Light theme colors - minimal for light mode */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 4%;
+    /* Светлая тёплая тема: кремовый фон + белые карточки */
+    --background: 38 40% 94%;
+    --foreground: 30 12% 11%;
     
-    --primary: 239 84% 67%;
+    --primary: 222 72% 48%;
     --primary-foreground: 0 0% 98%;
     
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 4%;
+    --secondary: 36 30% 90%;
+    --secondary-foreground: 30 12% 11%;
     
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 46%;
+    --muted: 36 30% 90%;
+    --muted-foreground: 30 9% 36%;
     
-    --accent: 239 84% 67%;
+    --accent: 222 72% 48%;
     --accent-foreground: 0 0% 98%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 239 84% 67%;
+    --border: 35 20% 84%;
+    --input: 35 20% 84%;
+    --ring: 222 72% 48%;
     
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 4%;
+    --card-foreground: 30 12% 11%;
   }
   
   .dark {
@@ -37,7 +37,7 @@
     --background: 0 0% 4%;
     --foreground: 0 0% 98%;
     
-    --primary: 239 84% 67%;
+    --primary: 222 80% 62%;
     --primary-foreground: 0 0% 98%;
     
     --secondary: 0 0% 15%;
@@ -46,7 +46,7 @@
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 54%;
     
-    --accent: 239 84% 67%;
+    --accent: 222 80% 62%;
     --accent-foreground: 0 0% 98%;
     
     --destructive: 0 84% 60%;
@@ -54,7 +54,7 @@
     
     --border: 0 0% 12%;
     --input: 0 0% 12%;
-    --ring: 239 84% 67%;
+    --ring: 222 80% 62%;
     
     --card: 0 0% 6%;
     --card-foreground: 0 0% 98%;
@@ -81,4 +81,27 @@
   .section-description {
     @apply text-lg text-muted-foreground max-w-3xl mx-auto text-center mb-12;
   }
+}
+
+/* Mobile quick-contact bar (MobileCTA): keep it from covering the footer. */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 5rem;
+  }
+}
+
+/* Anchor navigation must not hide section headings behind the fixed header. */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Text links must stay comfortable to tap (WCAG 2.2 AA: 24x24 minimum). */
+footer nav a,
+nav[aria-label="Breadcrumb"] a,
+a[href^="tel:"],
+a[href^="mailto:"],
+a[href*="t.me"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }

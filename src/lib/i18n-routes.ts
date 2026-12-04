@@ -22,6 +22,8 @@ export const SEGMENTS = {
   cases: { uk: 'keysy', en: 'cases', pl: 'realizacje' },
   pricing: { uk: 'tsiny', en: 'pricing', pl: 'cennik' },
   contact: { uk: 'kontakty', en: 'contact', pl: 'kontakt' },
+  privacy: { uk: 'pryvatnist', en: 'privacy', pl: 'prywatnosc' },
+  audit: { uk: 'audyt-saitu', en: 'website-audit', pl: 'audyt-strony' },
 } as const;
 
 export const isLang = (value: string | undefined): value is Lang =>
@@ -30,6 +32,8 @@ export const isLang = (value: string | undefined): value is Lang =>
 export const homePath = (lang: Lang) => `/${lang}`;
 export const pricingPath = (lang: Lang) => `/${lang}/${SEGMENTS.pricing[lang]}`;
 export const contactPath = (lang: Lang) => `/${lang}/${SEGMENTS.contact[lang]}`;
+export const privacyPath = (lang: Lang) => `/${lang}/${SEGMENTS.privacy[lang]}`;
+export const auditPath = (lang: Lang) => `/${lang}/${SEGMENTS.audit[lang]}`;
 export const servicePath = (lang: Lang, slug: string) =>
   `/${lang}/${SEGMENTS.services[lang]}/${slug}`;
 export const casePath = (lang: Lang, slug: string) =>

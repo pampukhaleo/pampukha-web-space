@@ -17,6 +17,12 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    // Windows: native FS watchers crash (EBUSY) when an editor saves a file
+    // through an atomic replace. Polling keeps `npm run dev` alive while editing.
+    watch: {
+      usePolling: true,
+      interval: 400,
+    },
   },
   plugins: [
     react(),

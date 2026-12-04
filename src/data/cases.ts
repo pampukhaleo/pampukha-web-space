@@ -18,7 +18,7 @@ export interface CaseStudy {
   /** matches the legacy project number used for image alt keys */
   previewImage: string;
   desktopImage: string;
-  liveUrl: string;
+  liveUrl?: string;
   year: string;
   country: Record<Lang, string>;
   content: Record<Lang, CaseContent>;
@@ -109,8 +109,7 @@ export const CASES: CaseStudy[] = [
     previewImage: '/cheataic_hero.jpg',
     desktopImage: '/cheataicdesktop.png',
     liveUrl: 'https://chea-taic.be/',
-    year: '2024',
-    country: { uk: 'Бельгія', en: 'Belgium', pl: 'Belgia' },
+    year: '2024',    country: { uk: 'Бельгія', en: 'Belgium', pl: 'Belgia' },
     content: {
       uk: {
         title: 'Міжнародна Арбітражна Палата',
@@ -187,7 +186,6 @@ export const CASES: CaseStudy[] = [
     slug: 'pampukha-pl',
     previewImage: '/pampukhapl_hero.jpg',
     desktopImage: '/pampukhapldesktop.png',
-    liveUrl: 'https://pampukha.pl/',
     year: '2024',
     country: { uk: 'Польща', en: 'Poland', pl: 'Polska' },
     content: {

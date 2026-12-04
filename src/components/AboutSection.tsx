@@ -1,15 +1,22 @@
 
 import React from 'react';
-import { Code, Laptop, Palette, User } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const AboutSection = () => {
   const { t } = useTranslation();
-  
+
+  const points = [
+    { title: t('about.cleanCode'), text: t('about.cleanCodeDescription') },
+    { title: t('about.responsive'), text: t('about.responsiveDescription') },
+    { title: t('about.modern'), text: t('about.modernDescription') },
+    { title: t('about.clientFocused'), text: t('about.clientFocusedDescription') },
+  ];
+
   return (
-    <section id="about" className="py-16 md:py-24 px-4 bg-background" role="main">
+    <section id="about" className="py-12 md:py-16 px-4 bg-background" role="main">
       <div className="container mx-auto">
-        <header className="text-center mb-16">
+        <header className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-semibold mb-6">
             {t('about.title1')} <span className="text-primary">{t('about.title2')}</span>
           </h2>
@@ -18,55 +25,21 @@ const AboutSection = () => {
           </p>
         </header>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h3 className="text-xl font-semibold mb-4">{t('about.approach')}</h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              {t('about.approachDescription')}
-            </p>
-          </div>
+        <div className="mx-auto max-w-3xl">
+          <h3 className="mb-3 text-xl font-semibold">{t('about.approach')}</h3>
+          <p className="mb-8 text-muted-foreground">{t('about.approachDescription')}</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
-            <div className="p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-200 bg-card" role="listitem">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-2 bg-muted rounded-lg flex-shrink-0" aria-hidden="true">
-                  <Code className="text-foreground" size={24}/>
-                </div>
-                <h4 className="font-semibold">{t('about.cleanCode')}</h4>
-              </div>
-              <p className="text-sm text-muted-foreground">{t('about.cleanCodeDescription')}</p>
-            </div>
-
-            <div className="p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-200 bg-card" role="listitem">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-2 bg-muted rounded-lg flex-shrink-0" aria-hidden="true">
-                  <Laptop className="text-foreground" size={24}/>
-                </div>
-                <h4 className="font-semibold">{t('about.responsive')}</h4>
-              </div>
-              <p className="text-sm text-muted-foreground">{t('about.responsiveDescription')}</p>
-            </div>
-
-            <div className="p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-200 bg-card" role="listitem">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-2 bg-muted rounded-lg flex-shrink-0" aria-hidden="true">
-                  <Palette className="text-foreground" size={24}/>
-                </div>
-                <h4 className="font-semibold">{t('about.modern')}</h4>
-              </div>
-              <p className="text-sm text-muted-foreground">{t('about.modernDescription')}</p>
-            </div>
-
-            <div className="p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-200 bg-card" role="listitem">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-2 bg-muted rounded-lg flex-shrink-0" aria-hidden="true">
-                  <User className="text-foreground" size={24}/>
-                </div>
-                <h4 className="font-semibold">{t('about.clientFocused')}</h4>
-              </div>
-              <p className="text-sm text-muted-foreground">{t('about.clientFocusedDescription')}</p>
-            </div>
-          </div>
+          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
+            {points.map((point) => (
+              <li key={point.title} className="flex gap-3">
+                <Check className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <span>
+                  <span className="block font-medium text-foreground">{point.title}</span>
+                  <span className="block text-sm text-muted-foreground">{point.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -7,9 +7,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Send, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { privacyPath } from '@/lib/i18n-routes';
 import { z } from 'zod';
 import { isLang, type Lang } from '@/lib/i18n-routes';
-import { trackFormSubmission } from '@/lib/analytics';
+import { trackFormStart, trackFormSubmission } from '@/lib/analytics';
+import { sendLead } from '@/lib/lead';
 
 interface FormCopy {
   heading: string;
@@ -24,6 +28,12 @@ interface FormCopy {
   submit: string;
   submitting: string;
   privacy: string;
+  privacyLink: string;
+  fallbackTitle: string;
+  fallbackText: string;
+  fallbackTelegram: string;
+  fallbackEmail: string;
+  telegramCta: string;
   localMode: string;
   successTitle: string;
   successText: string;
@@ -59,7 +69,14 @@ const COPY: Record<Lang, FormCopy> = {
     messagePlaceholder: 'Опишіть ваш проєкт чи побажання...',
     submit: 'Відправити запит',
     submitting: 'Відправляється...',
-    privacy: 'Надсилаючи форму, ви погоджуєтесь з політикою конфіденційності.',
+    privacy: 'Надсилаючи форму, ви погоджуєтесь з',
+    privacyLink: 'політикою конфіденційності',
+    fallbackTitle: 'Форма не надіслалась',
+    fallbackText:
+      'Не хвилюйтесь — дані не загубились. Напишіть мені напряму, і я відповім протягом робочого дня:',
+    fallbackTelegram: 'Написати в Telegram',
+    fallbackEmail: 'Написати на email',
+    telegramCta: 'Або напишіть у Telegram — там відповідаю швидше',
     localMode: 'Локальне середовище: форма працює в режимі симуляції без надсилання на сервер.',
     successTitle: 'Повідомлення надіслано!',
     successText: "Дякую за звернення — я зв'яжуся з вами найближчим часом.",
@@ -93,7 +110,14 @@ const COPY: Record<Lang, FormCopy> = {
     messagePlaceholder: 'Describe your project or what you need...',
     submit: 'Send request',
     submitting: 'Sending...',
-    privacy: 'By submitting this form you agree to the privacy policy.',
+    privacy: 'By submitting this form you agree to the',
+    privacyLink: 'privacy policy',
+    fallbackTitle: 'The form did not send',
+    fallbackText:
+      'Don’t worry — your details are not lost. Message me directly and I will reply within one business day:',
+    fallbackTelegram: 'Message on Telegram',
+    fallbackEmail: 'Send an email',
+    telegramCta: 'Or message me on Telegram — I reply faster there',
     localMode: 'Local environment: the form runs in simulation mode and does not send anything.',
     successTitle: 'Message sent!',
     successText: 'Thank you — I will get back to you shortly.',
@@ -127,7 +151,14 @@ const COPY: Record<Lang, FormCopy> = {
     messagePlaceholder: 'Opisz swój projekt lub potrzeby...',
     submit: 'Wyślij zapytanie',
     submitting: 'Wysyłanie...',
-    privacy: 'Wysyłając formularz, akceptujesz politykę prywatności.',
+    privacy: 'Wysyłając formularz, akceptujesz',
+    privacyLink: 'politykę prywatności',
+    fallbackTitle: 'Formularz nie został wysłany',
+    fallbackText:
+      'Spokojnie — dane nie zginęły. Napisz do mnie bezpośrednio, odpowiem w ciągu jednego dnia roboczego:',
+    fallbackTelegram: 'Napisz na Telegramie',
+    fallbackEmail: 'Wyślij e-mail',
+    telegramCta: 'Albo napisz na Telegramie — tam odpowiadam szybciej',
     localMode: 'Środowisko lokalne: formularz działa w trybie symulacji i nic nie wysyła.',
     successTitle: 'Wiadomość wysłana!',
     successText: 'Dziękuję — skontaktuję się z Tobą wkrótce.',
@@ -165,6 +196,21 @@ const buildSchema = (e: FormCopy['errors']) =>
     message: z.string().trim().min(10, { message: e.messageMin }).max(1000, { message: e.messageMax }),
   });
 
+const CONTACT_TELEGRAM = 'https://t.me/leonforge';
+const CONTACT_EMAIL = 'leonforge.com@gmail.com';
+
+const buildMailto = (data: { name: string; email: string; phone: string; message: string }) => {
+  const subject = `Заявка з сайту: ${data.name || 'без імені'}`;
+  const body = [
+    `Ім'я: ${data.name}`,
+    `Email: ${data.email}`,
+    `Телефон: ${data.phone}`,
+    '',
+    data.message,
+  ].join('\n');
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
 export const ContactForm = () => {
   const { toast } = useToast();
   const { i18n } = useTranslation();
@@ -172,17 +218,24 @@ export const ContactForm = () => {
   const c = COPY[lang];
   const schema = useMemo(() => buildSchema(c.errors), [c]);
 
-  const submitLockRef = useRef(false);
+const submitLockRef = useRef(false);
+  const startedRef = useRef(false);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [showLocalDevDialog, setShowLocalDevDialog] = useState(false);
   const [formSubmittedLocally, setFormSubmittedLocally] = useState(false);
+  const [showFallback, setShowFallback] = useState(false);
 
   const isLocalDevelopment = window.location.hostname === 'localhost';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackFormStart('contact');
+    }
+
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (error) setError('');
@@ -220,34 +273,24 @@ export const ContactForm = () => {
     }
 
     try {
-      const apiUrl = 'https://fwwpidktaanowpaihgzy.supabase.co/functions/v1/swift-responder';
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, lang }),
+      const result = await sendLead({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+        lang,
       });
 
-      let data;
-      const contentType = response.headers.get('content-type');
-      if (contentType && contentType.includes('application/json')) {
-        data = await response.json();
-      } else {
-        const textResponse = await response.text();
-        if (!response.ok) {
-          throw new Error(`Server returned ${response.status}: ${textResponse || response.statusText}`);
-        }
-        data = { success: response.ok };
-      }
-
-      if (!response.ok) {
-        throw new Error(data.error || `Error ${response.status}`);
-      }
+      if (!result.ok) throw new Error(result.reason);
 
       toast({ title: c.successTitle, description: c.successText });
       trackFormSubmission();
+      setShowFallback(false);
       setFormData({ name: '', email: '', phone: '', message: '' });
     } catch (err) {
       setError(err instanceof Error ? err.message : c.genericError);
+      // Never lose the lead: offer direct channels with the data already pre-filled.
+      setShowFallback(true);
       toast({ title: c.errorTitle, description: c.errorText });
     } finally {
       submitLockRef.current = false;
@@ -261,10 +304,25 @@ export const ContactForm = () => {
         <CardContent className="p-8">
           <h2 className="text-2xl font-bold mb-6">{c.heading}</h2>
 
-          {error && (
-            <Alert className="mb-6 border-destructive/40 bg-destructive/10">
-              <AlertDescription className="text-destructive">{error}</AlertDescription>
-            </Alert>
+          {showFallback && (
+            <div className="mb-6 rounded-lg border border-destructive/40 bg-destructive/10 p-4">
+              <p className="mb-1 font-medium text-destructive">{c.fallbackTitle}</p>
+              <p className="mb-4 text-sm text-foreground/80">{c.fallbackText}</p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button asChild className="w-full sm:w-auto">
+                  <a href={CONTACT_TELEGRAM} target="_blank" rel="noopener noreferrer">
+                    <Send className="mr-2 h-4 w-4" aria-hidden="true" />
+                    {c.fallbackTelegram}
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="w-full sm:w-auto">
+                  <a href={buildMailto(formData)}>
+                    <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                    {c.fallbackEmail}
+                  </a>
+                </Button>
+              </div>
+            </div>
           )}
 
           {isLocalDevelopment && !error && (
@@ -286,7 +344,7 @@ export const ContactForm = () => {
                 placeholder={c.namePlaceholder}
                 autoComplete="name"
                 required
-                className="w-full p-3 rounded-lg bg-input text-foreground border border-border"
+                className="w-full p-3 rounded-lg bg-card text-foreground border border-border"
               />
               {fieldErrors.name && <p className="text-destructive text-sm mt-1">{fieldErrors.name}</p>}
             </div>
@@ -305,7 +363,7 @@ export const ContactForm = () => {
                   placeholder={c.emailPlaceholder}
                   autoComplete="email"
                   required
-                  className="w-full p-3 rounded-lg bg-input text-foreground border border-border"
+                  className="w-full p-3 rounded-lg bg-card text-foreground border border-border"
                 />
                 {fieldErrors.email && <p className="text-destructive text-sm mt-1">{fieldErrors.email}</p>}
               </div>
@@ -322,7 +380,7 @@ export const ContactForm = () => {
                   required
                   placeholder={c.phonePlaceholder}
                   autoComplete="tel"
-                  className="w-full p-3 rounded-lg bg-input text-foreground border border-border"
+                  className="w-full p-3 rounded-lg bg-card text-foreground border border-border"
                 />
                 {fieldErrors.phone && <p className="text-destructive text-sm mt-1">{fieldErrors.phone}</p>}
               </div>
@@ -340,7 +398,7 @@ export const ContactForm = () => {
                 placeholder={c.messagePlaceholder}
                 rows={5}
                 required
-                className="w-full p-3 rounded-lg resize-none bg-input text-foreground border border-border"
+                className="w-full p-3 rounded-lg resize-none bg-card text-base text-foreground border border-border"
               />
               {fieldErrors.message && <p className="text-destructive text-sm mt-1">{fieldErrors.message}</p>}
             </div>
@@ -349,7 +407,27 @@ export const ContactForm = () => {
               {isSubmitting ? c.submitting : c.submit}
             </Button>
 
-            <p className="text-sm text-muted-foreground text-center">{c.privacy}</p>
+            <p className="text-sm text-muted-foreground text-center">
+              <a
+                href={CONTACT_TELEGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary"
+              >
+                {c.telegramCta}
+              </a>
+            </p>
+
+            <p className="text-center text-sm text-muted-foreground">
+              {c.privacy}{' '}
+              <Link
+                to={privacyPath(lang)}
+                className="underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary"
+              >
+                {c.privacyLink}
+              </Link>
+              .
+            </p>
           </form>
         </CardContent>
       </Card>

@@ -77,8 +77,10 @@ export const useSEO = ({
     if (title) setMetaProperty('og:title', title);
     if (description) setMetaProperty('og:description', description);
 
-    const finalOgImage = ogImage || `${BASE_URL}/leonforge_logo.png`;
+    const finalOgImage = ogImage || `${BASE_URL}/og-image.png`;
     setMetaProperty('og:image', finalOgImage);
+    setMetaProperty('og:image:width', '1200');
+    setMetaProperty('og:image:height', '630');
     setMetaProperty('og:image:alt', title || 'Leonforge');
     setMetaProperty('og:type', ogType);
     setMetaProperty('og:url', canonicalUrl);

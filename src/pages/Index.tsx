@@ -6,8 +6,6 @@ import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import PortfolioSection from '@/components/PortfolioSection';
-import WhyAISPASection from '@/components/WhyAISPASection';
-import ServicesSection from '@/components/ServicesSection';
 import FAQSection from '@/components/FAQSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -32,22 +30,22 @@ import { useTranslation } from 'react-i18next';
 
 const META: Record<Lang, { title: string; description: string; keywords: string }> = {
   uk: {
-    title: 'Створення сайтів під ключ | SEO та реклама — Leonforge',
+    title: 'Створення сайтів під ключ для бізнесу — Leonforge',
     description:
-      'Сучасні сайти під ключ: кілька варіантів дизайну, SEO-оптимізація та реклама Google і Facebook. Лендінг від $300, сайт для бізнесу від $500.',
+      'Сайти для клінік, салонів і юристів: запис онлайн, ціни, аналітика. Від $500, запуск за 10 днів, фіксована ціна в договорі, підтримка 30 днів.',
     keywords:
       'створення сайтів, розробка сайтів, сайт під ключ, лендінг, інтернет-магазин, SEO, Google Ads, Facebook Ads, Київ',
   },
   en: {
-    title: 'Website development, SEO and ads setup — Leonforge',
+    title: 'Website development for business — Leonforge',
     description:
-      'Modern business websites: several design options, SEO optimisation and Google/Facebook ads setup. Landing from $300, business site from $500.',
+      'Websites for clinics, salons and law firms: online booking, prices, analytics. From $500, live in 10 days, fixed price in the contract, 30 days of support.',
     keywords: 'website development, landing page, online store, SEO, Google Ads, Facebook Ads',
   },
   pl: {
-    title: 'Tworzenie stron internetowych, SEO i reklama — Leonforge',
+    title: 'Tworzenie stron internetowych dla firm — Leonforge',
     description:
-      'Nowoczesne strony dla firm: kilka wariantów projektu, optymalizacja SEO oraz reklama Google i Facebook. Landing od $300, strona firmowa od $500.',
+      'Strony dla klinik, salonów i kancelarii: rezerwacja online, ceny, analityka. Od $500, start w 10 dni, stała cena w umowie, 30 dni wsparcia.',
     keywords: 'tworzenie stron internetowych, landing page, sklep internetowy, SEO, Google Ads, Facebook Ads',
   },
 };
@@ -101,7 +99,7 @@ const Index = ({ lang = DEFAULT_LANG }: { lang?: Lang }) => {
           keywords={meta.keywords}
           canonical={homePath(lang)}
           altPaths={altPaths}
-          ogImage="https://leonforge.com/leonforge_logo.png"
+          ogImage="https://leonforge.com/og-image.png"
           structuredData={[
             { type: 'LocalBusiness' },
             { type: 'Organization' },
@@ -129,6 +127,9 @@ const Index = ({ lang = DEFAULT_LANG }: { lang?: Lang }) => {
               ))}
             </div>
           </section>
+
+          {/* Proof first: real sites, live links, six countries */}
+          <PortfolioSection />
 
           <AboutSection />
 
@@ -170,9 +171,6 @@ const Index = ({ lang = DEFAULT_LANG }: { lang?: Lang }) => {
           </section>
 
           <ProcessSection />
-          <PortfolioSection />
-          <WhyAISPASection />
-          <ServicesSection />
 
           {/* Pricing teaser */}
           <section className="px-4 py-12 md:py-16 border-t border-border">

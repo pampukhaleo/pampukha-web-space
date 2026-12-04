@@ -23,7 +23,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     content: {
       uk: {
         name: 'Лендінг',
-        price: '$300',
+        price: '$500',
         timeline: 'від тижня',
         summary: 'Одна сторінка під конкретну послугу або рекламну кампанію.',
         features: [
@@ -37,7 +37,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       },
       en: {
         name: 'Landing page',
-        price: '$300',
+        price: '$500',
         timeline: 'from one week',
         summary: 'One page built around a single service or ad campaign.',
         features: [
@@ -51,7 +51,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       },
       pl: {
         name: 'Landing page',
-        price: '$300',
+        price: '$500',
         timeline: 'od tygodnia',
         summary: 'Jedna strona pod konkretną usługę lub kampanię reklamową.',
         features: [
@@ -72,7 +72,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     content: {
       uk: {
         name: 'Сайт для бізнесу',
-        price: '$500',
+        price: '$900',
         timeline: 'від 2 тижнів',
         summary: 'Багатосторінковий сайт з окремими сторінками під кожну послугу.',
         features: [
@@ -87,7 +87,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       },
       en: {
         name: 'Business website',
-        price: '$500',
+        price: '$900',
         timeline: 'from 2 weeks',
         summary: 'A multi-page site with a dedicated page for each service.',
         features: [
@@ -102,7 +102,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       },
       pl: {
         name: 'Strona firmowa',
-        price: '$500',
+        price: '$900',
         timeline: 'od 2 tygodni',
         summary: 'Serwis wielostronicowy z osobną podstroną dla każdej usługi.',
         features: [
@@ -137,9 +137,9 @@ export const PRICING_COPY: Record<
   }
 > = {
   uk: {
-    metaTitle: 'Ціни на сайти: лендінг $300, сайт $500 — Leonforge',
+    metaTitle: 'Ціни на сайти: лендінг $500, сайт $900 — Leonforge',
     metaDescription:
-      'Прозорі ціни: лендінг — $300, багатосторінковий сайт — $500. Базове SEO входить у вартість. Реклама і додаткові послуги — за домовленістю.',
+      'Прозорі ціни: лендінг — $500, багатосторінковий сайт — $900. Базове SEO входить у вартість. Реклама і додаткові послуги — за домовленістю.',
     h1: 'Ціни на сайти та додаткові послуги',
     lead:
       'Два пакети під різні завдання. Терміни і обсяг залежать від проєкту — фінальні деталі обговорюємо на короткій безкоштовній розмові.',
@@ -167,9 +167,9 @@ export const PRICING_COPY: Record<
     ],
   },
   en: {
-    metaTitle: 'Website pricing | Landing $300, website $500 — Leonforge',
+    metaTitle: 'Website pricing | Landing $500, website $900 — Leonforge',
     metaDescription:
-      'Transparent pricing: landing page — $300, multi-page website — $500. Basic SEO included. Ads and extra services are quoted per project.',
+      'Transparent pricing: landing page — $500, multi-page website — $900. Basic SEO included. Ads and extra services are quoted per project.',
     h1: 'Website pricing and extra services',
     lead:
       'Two packages for different goals. Timelines and scope depend on the project — we agree the details on a short free call.',
@@ -197,9 +197,9 @@ export const PRICING_COPY: Record<
     ],
   },
   pl: {
-    metaTitle: 'Cennik stron | Landing $300, strona $500 — Leonforge',
+    metaTitle: 'Cennik stron | Landing $500, strona $900 — Leonforge',
     metaDescription:
-      'Przejrzysty cennik: landing — $300, strona wielostronicowa — $500. Podstawowe SEO w cenie. Reklama i usługi dodatkowe — wycena indywidualna.',
+      'Przejrzysty cennik: landing — $500, strona wielostronicowa — $900. Podstawowe SEO w cenie. Reklama i usługi dodatkowe — wycena indywidualna.',
     h1: 'Cennik stron i usług dodatkowych',
     lead:
       'Dwa pakiety pod różne cele. Terminy i zakres zależą od projektu — szczegóły ustalamy podczas krótkiej bezpłatnej rozmowy.',

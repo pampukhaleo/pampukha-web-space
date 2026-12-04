@@ -379,4 +379,58 @@
     <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/kontakt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/kontakty"/>
   </url>
+  <url>
+    <loc>https://leonforge.com/uk/pryvatnist</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="uk-UA" href="https://leonforge.com/uk/pryvatnist"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://leonforge.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/pryvatnist"/>
+  </url>
+  <url>
+    <loc>https://leonforge.com/en/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="uk-UA" href="https://leonforge.com/uk/pryvatnist"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://leonforge.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/pryvatnist"/>
+  </url>
+  <url>
+    <loc>https://leonforge.com/pl/prywatnosc</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="uk-UA" href="https://leonforge.com/uk/pryvatnist"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://leonforge.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/pryvatnist"/>
+  </url>
+  <url>
+    <loc>https://leonforge.com/uk/audyt-saitu</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk-UA" href="https://leonforge.com/uk/audyt-saitu"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://leonforge.com/en/website-audit"/>
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/audyt-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/audyt-saitu"/>
+  </url>
+  <url>
+    <loc>https://leonforge.com/en/website-audit</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk-UA" href="https://leonforge.com/uk/audyt-saitu"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://leonforge.com/en/website-audit"/>
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/audyt-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/audyt-saitu"/>
+  </url>
+  <url>
+    <loc>https://leonforge.com/pl/audyt-strony</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk-UA" href="https://leonforge.com/uk/audyt-saitu"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://leonforge.com/en/website-audit"/>
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://leonforge.com/pl/audyt-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leonforge.com/uk/audyt-saitu"/>
+  </url>
 </urlset>

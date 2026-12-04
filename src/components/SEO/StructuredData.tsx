@@ -35,7 +35,7 @@ export const StructuredData = ({ type, data }: StructuredDataProps) => {
               "longitude": "30.5234"
             },
             "openingHours": "Mo-Fr 09:00-18:00",
-            "priceRange": "$300",
+            "priceRange": "$500",
             "serviceArea": {
               "@type": "GeoCircle",
               "geoMidpoint": {

@@ -74,9 +74,32 @@ export function trackFormSubmission() {
   }
 }
 
+/**
+ * Микроконверсии. При небольшом бюджете заявок мало, и эти события показывают
+ * намерение раньше, чем человек дойдёт до отправки формы.
+ */
 export function trackTelegram() {
   if (typeof window.gtag === 'function') {
     window.gtag('event', 'telegram');
+  }
+}
+
+export function trackPhone() {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'phone_click');
+  }
+}
+
+export function trackEmail() {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'email_click');
+  }
+}
+
+/** Первое касание поля формы — сигнал, что человек начал заполнять. */
+export function trackFormStart(formName: string) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'form_start', { form: formName });
   }
 }
 

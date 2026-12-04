@@ -49,10 +49,10 @@ export const SERVICES: Service[] = [
         navLabel: 'Створення сайтів',
         cardTitle: 'Створення сайтів під ключ',
         cardText: 'Корпоративні сайти та багатосторінкові проєкти: дизайн, тексти, налаштування і запуск.',
-        priceLabel: 'від $500',
-        metaTitle: 'Створення сайтів під ключ — від $500 | Leonforge',
+        priceLabel: 'від $900',
+        metaTitle: 'Створення сайтів під ключ — від $900 | Leonforge',
         metaDescription:
-          'Розробка сайтів під ключ: 2–3 варіанти дизайну на вибір, адаптив і базове SEO у вартості. Ціна від $500, терміни — від 2 тижнів.',
+          'Розробка сайтів під ключ: 2–3 варіанти дизайну на вибір, адаптив і базове SEO у вартості. Ціна від $900, терміни — від 2 тижнів.',
         h1: 'Створення сайтів під ключ',
         lead:
           'Роблю сайт від першої розмови до запуску: дизайн на вибір, готові тексти, адаптив під телефони, базове SEO і підключена аналітика.',
@@ -70,10 +70,10 @@ export const SERVICES: Service[] = [
           { title: 'Форма заявок', text: 'Заявки з сайту приходять вам на пошту або в Telegram — нічого не губиться.' },
           { title: 'Аналітика', text: 'Підключаю Google Analytics 4, за потреби — Google Tag Manager і піксель Meta.' },
         ],
-        priceFrom: 'від $500',
+        priceFrom: 'від $900',
         timeline: 'від 2 тижнів, залежить від обсягу',
         faq: [
-          { q: 'Скільки коштує сайт під ключ?', a: 'Багатосторінковий сайт — від $500. Односторінковий лендінг — від $300. Базове SEO входить у ціну, без доплат. Точну суму називаю після короткої безкоштовної розмови, коли розумію обсяг.' },
+          { q: 'Скільки коштує сайт під ключ?', a: 'Багатосторінковий сайт — від $900. Односторінковий лендінг — від $500. Базове SEO входить у ціну, без доплат. Точну суму називаю після короткої безкоштовної розмови, коли розумію обсяг.' },
           { q: 'Скільки часу займе розробка?', a: 'Зазвичай від 2 тижнів. Точний строк залежить від обсягу: кількості сторінок, функцій і того, як швидко ви даєте матеріали та зворотний зв\'язок.' },
           { q: 'Чи можу я потім сам змінювати тексти?', a: 'Так. За потреби налаштую просту панель редагування, щоб ви самі міняли тексти й фото без розробника.' },
           { q: 'Що потрібно від мене на старті?', a: 'Опис послуг, логотип і фото, якщо вони є, та приклади сайтів, які вам подобаються. Все інше можемо зібрати разом на дзвінку.' },
@@ -83,10 +83,10 @@ export const SERVICES: Service[] = [
         navLabel: 'Website development',
         cardTitle: 'Full-service website development',
         cardText: 'Corporate and multi-page websites: design, copy, setup and launch in one place.',
-        priceLabel: 'from $500',
-        metaTitle: 'Website Development from $500 | Leonforge',
+        priceLabel: 'from $900',
+        metaTitle: 'Website Development from $900 | Leonforge',
         metaDescription:
-          'Full-service website development: 2–3 design concepts, responsive layout and basic SEO included. From $500, usually from 2 weeks.',
+          'Full-service website development: 2–3 design concepts, responsive layout and basic SEO included. From $900, usually from 2 weeks.',
         h1: 'Website development, done for you',
         lead:
           'From the first call to launch: design options to pick from, ready copy, mobile-friendly layout, basic SEO and analytics connected.',
@@ -104,10 +104,10 @@ export const SERVICES: Service[] = [
           { title: 'Enquiry form', text: 'Requests land in your inbox or Telegram, so nothing gets lost.' },
           { title: 'Analytics', text: 'Google Analytics 4, plus Tag Manager and the Meta pixel if you need them.' },
         ],
-        priceFrom: 'from $500',
+        priceFrom: 'from $900',
         timeline: 'from 2 weeks, depends on scope',
         faq: [
-          { q: 'How much does a website cost?', a: 'A multi-page site starts at $500. A single-page landing starts at $300. Basic SEO is included at no extra cost. I give an exact figure after a short free call.' },
+          { q: 'How much does a website cost?', a: 'A multi-page site starts at $900. A single-page landing starts at $500. Basic SEO is included at no extra cost. I give an exact figure after a short free call.' },
           { q: 'How long does it take?', a: 'Usually from 2 weeks. It depends on scope: number of pages, features and how quickly you send materials and feedback.' },
           { q: 'Can I edit the texts myself later?', a: 'Yes. If you need it, I set up a simple editing panel so you can change text and images without a developer.' },
           { q: 'What do you need from me to start?', a: 'A description of your services, your logo and photos if you have them, and examples of sites you like. We can work out the rest on the call.' },
@@ -117,10 +117,10 @@ export const SERVICES: Service[] = [
         navLabel: 'Tworzenie stron',
         cardTitle: 'Tworzenie stron internetowych',
         cardText: 'Strony firmowe i wielostronicowe serwisy: projekt, teksty, konfiguracja i uruchomienie.',
-        priceLabel: 'od $500',
-        metaTitle: 'Tworzenie stron internetowych od $500 | Leonforge',
+        priceLabel: 'od $900',
+        metaTitle: 'Tworzenie stron internetowych od $900 | Leonforge',
         metaDescription:
-          'Tworzenie stron internetowych pod klucz: 2–3 warianty projektu, wersja mobilna i podstawowe SEO w cenie. Od $500, zwykle od 2 tygodni.',
+          'Tworzenie stron internetowych pod klucz: 2–3 warianty projektu, wersja mobilna i podstawowe SEO w cenie. Od $900, zwykle od 2 tygodni.',
         h1: 'Tworzenie stron internetowych pod klucz',
         lead:
           'Od pierwszej rozmowy do uruchomienia: projekt do wyboru, gotowe teksty, wersja mobilna, podstawowe SEO i podłączona analityka.',
@@ -138,10 +138,10 @@ export const SERVICES: Service[] = [
           { title: 'Formularz kontaktowy', text: 'Zgłoszenia trafiają na Twoją pocztę lub Telegram — nic nie ginie.' },
           { title: 'Analityka', text: 'Google Analytics 4, a w razie potrzeby Tag Manager i piksel Meta.' },
         ],
-        priceFrom: 'od $500',
+        priceFrom: 'od $900',
         timeline: 'od 2 tygodni, zależnie od zakresu',
         faq: [
-          { q: 'Ile kosztuje strona pod klucz?', a: 'Strona wielostronicowa — od $500. Prosty landing page — od $300. Podstawowe SEO jest w cenie. Dokładną kwotę podaję po krótkiej bezpłatnej rozmowie.' },
+          { q: 'Ile kosztuje strona pod klucz?', a: 'Strona wielostronicowa — od $900. Prosty landing page — od $500. Podstawowe SEO jest w cenie. Dokładną kwotę podaję po krótkiej bezpłatnej rozmowie.' },
           { q: 'Ile trwa realizacja?', a: 'Zwykle od 2 tygodni. Termin zależy od zakresu: liczby podstron, funkcji i tempa przekazywania materiałów.' },
           { q: 'Czy sam zmienię potem teksty?', a: 'Tak. W razie potrzeby konfiguruję prosty panel, w którym samodzielnie zmienisz teksty i zdjęcia.' },
           { q: 'Czego potrzebujesz na start?', a: 'Opisu usług, logo i zdjęć, jeśli są, oraz przykładów stron, które Ci się podobają. Resztę ustalimy na rozmowie.' },
@@ -158,11 +158,11 @@ export const SERVICES: Service[] = [
         navLabel: 'Лендінг',
         cardTitle: 'Лендінг під ключ',
         cardText: 'Односторінковий сайт під одну послугу чи рекламну кампанію. Базове SEO у вартості.',
-        priceLabel: 'від $300',
-        metaTitle: 'Лендінг під ключ — від $300 | Leonforge',
+        priceLabel: 'від $500',
+        metaTitle: 'Лендінг під ключ — від $500 | Leonforge',
         metaDescription:
-          'Розробка лендінгу під ключ: дизайн на вибір, форма заявок, адаптив і базове SEO у вартості. Ціна від $300, терміни — від тижня.',
-        h1: 'Лендінг під ключ від $300',
+          'Розробка лендінгу під ключ: дизайн на вибір, форма заявок, адаптив і базове SEO у вартості. Ціна від $500, терміни — від тижня.',
+        h1: 'Лендінг під ключ від $500',
         lead:
           'Одна сторінка, яка робить одну справу — приводить заявки. Дизайн на вибір, форма, аналітика і готовність до реклами.',
         intro: [
@@ -179,7 +179,7 @@ export const SERVICES: Service[] = [
           { title: 'Готовність до реклами', text: 'Цілі в аналітиці й піксель Meta — щоб рекламу можна було запускати одразу.' },
           { title: 'Базове SEO', text: 'Мета-теги, заголовки, sitemap, підключення Search Console.' },
         ],
-        priceFrom: 'від $300',
+        priceFrom: 'від $500',
         timeline: 'від тижня, залежить від обсягу',
         faq: [
           { q: 'Чому лендінг дешевший за сайт?', a: 'Це одна сторінка з однією метою — менше екранів, менше сценаріїв, менше роботи. Але якість дизайну і швидкість такі самі.' },
@@ -192,11 +192,11 @@ export const SERVICES: Service[] = [
         navLabel: 'Landing page',
         cardTitle: 'Landing page',
         cardText: 'A single page built around one service or ad campaign. Basic SEO included.',
-        priceLabel: 'from $300',
-        metaTitle: 'Landing Page from $300 | Leonforge',
+        priceLabel: 'from $500',
+        metaTitle: 'Landing Page from $500 | Leonforge',
         metaDescription:
-          'Landing page development: design options, enquiry form, responsive layout and basic SEO included. From $300, usually from one week.',
-        h1: 'Landing page from $300',
+          'Landing page development: design options, enquiry form, responsive layout and basic SEO included. From $500, usually from one week.',
+        h1: 'Landing page from $500',
         lead:
           'One page that does one job — bring enquiries. Design options, a working form, analytics and ad-ready setup.',
         intro: [
@@ -213,7 +213,7 @@ export const SERVICES: Service[] = [
           { title: 'Ad-ready setup', text: 'Analytics goals and the Meta pixel, so campaigns can start immediately.' },
           { title: 'Basic SEO', text: 'Meta tags, headings, sitemap and Search Console.' },
         ],
-        priceFrom: 'from $300',
+        priceFrom: 'from $500',
         timeline: 'from one week, depends on scope',
         faq: [
           { q: 'Why is a landing page cheaper than a website?', a: 'It is one page with one goal — fewer screens and fewer scenarios. The design quality and speed are the same.' },
@@ -226,11 +226,11 @@ export const SERVICES: Service[] = [
         navLabel: 'Landing page',
         cardTitle: 'Landing page',
         cardText: 'Jedna strona pod konkretną usługę lub kampanię reklamową. Podstawowe SEO w cenie.',
-        priceLabel: 'od $300',
-        metaTitle: 'Landing page od $300 | Leonforge',
+        priceLabel: 'od $500',
+        metaTitle: 'Landing page od $500 | Leonforge',
         metaDescription:
-          'Landing page pod klucz: projekt do wyboru, formularz, wersja mobilna i podstawowe SEO w cenie. Od $300, zwykle od tygodnia.',
-        h1: 'Landing page od $300',
+          'Landing page pod klucz: projekt do wyboru, formularz, wersja mobilna i podstawowe SEO w cenie. Od $500, zwykle od tygodnia.',
+        h1: 'Landing page od $500',
         lead:
           'Jedna strona z jednym zadaniem — przynosić zapytania. Projekt do wyboru, formularz, analityka i gotowość na reklamę.',
         intro: [
@@ -247,7 +247,7 @@ export const SERVICES: Service[] = [
           { title: 'Gotowość na reklamę', text: 'Cele w analityce i piksel Meta, żeby kampanie mogły ruszyć od razu.' },
           { title: 'Podstawowe SEO', text: 'Meta tagi, nagłówki, sitemap i Search Console.' },
         ],
-        priceFrom: 'od $300',
+        priceFrom: 'od $500',
         timeline: 'od tygodnia, zależnie od zakresu',
         faq: [
           { q: 'Dlaczego landing jest tańszy niż strona?', a: 'To jedna strona z jednym celem — mniej ekranów i scenariuszy. Jakość projektu i szybkość pozostają takie same.' },

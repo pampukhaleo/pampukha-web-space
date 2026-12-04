@@ -104,7 +104,7 @@ const CaseCarousel = ({ items, lang, onQuickPreview }: CaseCarouselProps) => {
                   <div className="mt-auto flex items-center justify-between border-t border-border pt-4 text-sm">
                     <Link
                       to={href}
-                      className="inline-flex items-center gap-1.5 text-primary transition-opacity hover:opacity-80"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 py-2 text-primary transition-opacity hover:opacity-80"
                     >
                       {copy.viewCase}
                       <ArrowRight className="h-4 w-4" />
@@ -113,7 +113,7 @@ const CaseCarousel = ({ items, lang, onQuickPreview }: CaseCarouselProps) => {
                       type="button"
                       onClick={() => onQuickPreview(item)}
                       aria-label={`${copy.quickPreview}: ${content.title}`}
-                      className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 py-2 text-muted-foreground transition-colors hover:text-foreground"
                     >
                       <Maximize2 className="h-4 w-4" />
                       <span className="sr-only sm:not-sr-only">{copy.quickPreview}</span>
@@ -132,7 +132,7 @@ const CaseCarousel = ({ items, lang, onQuickPreview }: CaseCarouselProps) => {
           onClick={() => scrollToIndex(Math.max(0, active - 1))}
           disabled={active === 0}
           aria-label={copy.prevCase}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-30"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -145,10 +145,14 @@ const CaseCarousel = ({ items, lang, onQuickPreview }: CaseCarouselProps) => {
               onClick={() => scrollToIndex(index)}
               aria-label={item.content[lang].title}
               aria-current={index === active}
-              className={`h-1.5 rounded-full transition-all ${
-                index === active ? 'w-6 bg-primary' : 'w-1.5 bg-muted-foreground/40'
-              }`}
-            />
+              className="flex h-10 w-6 items-center justify-center"
+            >
+              <span
+                className={`h-1.5 rounded-full transition-all ${
+                  index === active ? 'w-6 bg-primary' : 'w-1.5 bg-muted-foreground/40'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -157,7 +161,7 @@ const CaseCarousel = ({ items, lang, onQuickPreview }: CaseCarouselProps) => {
           onClick={() => scrollToIndex(Math.min(items.length - 1, active + 1))}
           disabled={active === items.length - 1}
           aria-label={copy.nextCaseNav}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-30"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-30"
         >
           <ArrowRight className="h-4 w-4" />
         </button>

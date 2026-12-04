@@ -26,7 +26,7 @@ export interface ContactCopy {
 export const CONTACT_COPY: Record<Lang, ContactCopy> = {
   uk: {
     intro: [
-      'Роблю сайти для малого та середнього бізнесу: односторінкові лендінги від $300 і багатосторінкові сайти від $500. Базова SEO-оптимізація входить у ціну кожного сайту — структура сторінок, заголовки, описи, карта сайту й швидке завантаження.',
+      'Роблю сайти для малого та середнього бізнесу: односторінкові лендінги від $500 і багатосторінкові сайти від $900. Базова SEO-оптимізація входить у ціну кожного сайту — структура сторінок, заголовки, описи, карта сайту й швидке завантаження.',
       'Окремо допомагаю з рекламою в Google і Facebook, аналітикою та подальшою підтримкою сайту — ціна за домовленістю, залежить від обсягу робіт.',
       'Заявка ні до чого не зобов’язує: спершу розберемось у задачі, а вже потім говоритимемо про бюджет і терміни.',
     ],
@@ -57,7 +57,7 @@ export const CONTACT_COPY: Record<Lang, ContactCopy> = {
     faq: [
       {
         q: 'Скільки коштує сайт?',
-        a: 'Лендінг — від $300, багатосторінковий сайт — від $500. Точна ціна залежить від кількості сторінок і функцій; після короткого обговорення надсилаю фіксований кошторис.',
+        a: 'Лендінг — від $500, багатосторінковий сайт — від $900. Точна ціна залежить від кількості сторінок і функцій; після короткого обговорення надсилаю фіксований кошторис.',
       },
       {
         q: 'Скільки часу займає розробка?',
@@ -76,7 +76,7 @@ export const CONTACT_COPY: Record<Lang, ContactCopy> = {
   },
   en: {
     intro: [
-      'I build websites for small and mid-sized businesses: one-page landing pages from $300 and multi-page websites from $500. Basic SEO is included in every website — page structure, titles, descriptions, sitemap and fast loading.',
+      'I build websites for small and mid-sized businesses: one-page landing pages from $500 and multi-page websites from $900. Basic SEO is included in every website — page structure, titles, descriptions, sitemap and fast loading.',
       'On top of that I help with Google and Facebook ads, analytics and ongoing site support — priced by agreement, depending on the scope.',
       'A request commits you to nothing: first we clarify the task, then we talk budget and timeline.',
     ],
@@ -107,7 +107,7 @@ export const CONTACT_COPY: Record<Lang, ContactCopy> = {
     faq: [
       {
         q: 'How much does a website cost?',
-        a: 'A landing page starts at $300, a multi-page website at $500. The final price depends on the number of pages and features; after a short discussion I send a fixed quote.',
+        a: 'A landing page starts at $500, a multi-page website at $900. The final price depends on the number of pages and features; after a short discussion I send a fixed quote.',
       },
       {
         q: 'How long does it take?',
@@ -126,7 +126,7 @@ export const CONTACT_COPY: Record<Lang, ContactCopy> = {
   },
   pl: {
     intro: [
-      'Tworzę strony dla małych i średnich firm: jednostronicowe landingi od $300 i strony wielostronicowe od $500. Podstawowa optymalizacja SEO jest wliczona w każdą stronę — struktura podstron, tytuły, opisy, mapa strony i szybkie ładowanie.',
+      'Tworzę strony dla małych i średnich firm: jednostronicowe landingi od $500 i strony wielostronicowe od $900. Podstawowa optymalizacja SEO jest wliczona w każdą stronę — struktura podstron, tytuły, opisy, mapa strony i szybkie ładowanie.',
       'Dodatkowo pomagam z reklamą w Google i na Facebooku, analityką oraz dalszą opieką nad stroną — cena do uzgodnienia, zależnie od zakresu.',
       'Zapytanie do niczego nie zobowiązuje: najpierw wyjaśniamy zadanie, a dopiero potem rozmawiamy o budżecie i terminie.',
     ],
@@ -157,7 +157,7 @@ export const CONTACT_COPY: Record<Lang, ContactCopy> = {
     faq: [
       {
         q: 'Ile kosztuje strona?',
-        a: 'Landing od $300, strona wielostronicowa od $500. Ostateczna cena zależy od liczby podstron i funkcji; po krótkiej rozmowie wysyłam stałą wycenę.',
+        a: 'Landing od $500, strona wielostronicowa od $900. Ostateczna cena zależy od liczby podstron i funkcji; po krótkiej rozmowie wysyłam stałą wycenę.',
       },
       {
         q: 'Ile trwa realizacja?',

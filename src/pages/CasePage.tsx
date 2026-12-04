@@ -92,12 +92,14 @@ const CasePage = ({ lang, slug }: CasePageProps) => {
                 </div>
               </dl>
 
-              <Button asChild variant="outline">
-                <a href={study.liveUrl} target="_blank" rel="noopener noreferrer">
-                  {ui.visitSite}
-                  <ExternalLink size={14} className="ml-2" aria-hidden="true" />
-                </a>
-              </Button>
+              {study.liveUrl && (
+                <Button asChild variant="outline">
+                  <a href={study.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {ui.visitSite}
+                    <ExternalLink size={14} className="ml-2" aria-hidden="true" />
+                  </a>
+                </Button>
+              )}
             </div>
           </section>
 

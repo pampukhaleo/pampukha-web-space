@@ -6,15 +6,21 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "title1": "Nowoczesne strony ",
+    "title1": "Tworzenie stron ",
     "title2": "pod klucz",
-    "title3": " —",
-    "title4": "szybko i niedrogo",
-    "price": "od $300",
-    "valueProposition": "Strona + SEO + Reklama",
-    "description": "Tworzę nowoczesne strony dla małych firm: kilka wariantów designu do wyboru, konfiguracja SEO i pomoc w uruchomieniu reklam w Google i na Facebooku. Landing od $300, strona wielostronicowa od $500.",
-    "consultation": "Umów konsultację",
-    "viewWork": "Zobacz prace"
+    "title3": " dla firm usługowych",
+    "title4": "od $500, start w 10 dni",
+    "price": "od $500",
+    "valueProposition": "Strona + SEO + reklama",
+    "description": "Tworzę strony, które przyjmują zgłoszenia: rezerwacja online, ceny i analityka. Stała cena w umowie, 2–3 warianty projektu, 30 dni wsparcia po starcie.",
+    "consultation": "Omów projekt",
+    "viewWork": "Zobacz realizacje",
+    "trust": [
+      "6 krajów w portfolio",
+      "Stała cena w umowie",
+      "Odpowiadam w ciągu godziny"
+    ],
+    "niche": "Kliniki · salony beauty · kancelarie · cleaning"
   },
   "about": {
     "title1": "O",
@@ -143,7 +149,7 @@
     "benefit2": "Strona zbudowana pod Google",
     "benefit3": "Pomagam z reklamą, nie tylko ze stroną",
     "benefit4": "Mówię po ludzku, bez żargonu",
-    "benefit5": "Przejrzysta cena od $300",
+    "benefit5": "Przejrzysta cena od $500",
     "orderNow": "Zamów teraz"
   },
   "whyAiSpa": {
@@ -188,7 +194,7 @@
         "point1": "Strona gotowa w dni, nie miesiące",
         "point2": "Kilka wariantów designu do wyboru",
         "point3": "Strona, SEO i reklama — od jednej osoby",
-        "point4": "Przejrzysta cena od $300"
+        "point4": "Przejrzysta cena od $500"
       }
     },
     "technicalBenefits": {
@@ -221,7 +227,7 @@
     "title2": "pytania",
     "description": "Odpowiedzi na pytania, które dostaję najczęściej — o ceny, terminy, design, SEO i reklamę.",
     "question1": "Ile kosztuje strona?",
-    "answer1": "Landing — od $300. Strona wielostronicowa — od $500. Podstawowe SEO jest w cenie. Dokładną kwotę powiem po krótkiej darmowej rozmowie, gdy zrozumiem zadanie.",
+    "answer1": "Landing — od $500. Strona wielostronicowa — od $900. Podstawowe SEO jest w cenie. Dokładną kwotę powiem po krótkiej darmowej rozmowie, gdy zrozumiem zadanie.",
     "question2": "Ile to trwa?",
     "answer2": "Landing zajmuje zwykle od tygodnia, strona wielostronicowa — od dwóch. Dokładny termin zależy od zakresu prac i tempa przekazywania materiałów.",
     "question3": "Dostanę kilka wariantów designu?",
