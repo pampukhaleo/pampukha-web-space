@@ -34,7 +34,7 @@
 
 2.1. Адаптація до фактичного диска: `warning = max(30, ceil(total_gb × 0.05))`, `critical = max(15, ceil(total_gb × 0.02))`. Для 464.7 GB це 30 і 15 GB (пропорції не активуються до дисків > 600 GB), тому менші диски поріг не послаблюють, а більші — підвищують.
 2.2. Сервіс читає вільне місце без сторонніх бінарників: `import { statfsSync } from 'node:fs'` → `bavail * bsize / 1024**3`. Використовується `bavail` (доступно непривілейованому користувачу), а не `bfree`. Fallback для діагностики: `Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" | Select-Object Size,FreeSpace`.
-2.3. Ручний замір для звірки: `Get-PSDrive C | Select-Object @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}`; розбіжність із `statfs` > 2% ⇒ інцидент конфігурації (перевіряється тестом `DSK-01`).
+2.3. Ручний замір для звірки: `Get-PSDrive C | Select-Object @{n='FreeGB';e={[math]::Round($_.Free/1GB,1)}}`; розбіжність із `statfs` > 2% ⇒ інцидент конфігурації (тест `DSK-01`). Перевірено на цій машині 2026-12-08: `statfsSync('C:')` = 38.9 GB вільно / 464.7 GB усього — збігається з `Get-PSDrive`.
 2.4. Пороги застосовуються до диска, на якому реально лежить `worktree_root`, а не до `C:\` за замовчуванням; шлях береться з `global.toml`.
 
 ## 3. Що безпечно видаляти, а що — нікому
@@ -134,7 +134,7 @@ robocopy "C:\it\leonforge\worktrees\wt-a3-T142-8f2k" NULL /L /S /NJH /BYTES /FP 
 
 ## 8. Запобіжники проти руйнівних команд
 
-8.1. Заборонено: `docker system prune -a`, `docker system prune --volumes`, `docker volume prune`, `Remove-Item -Recurse -Force` на коренях, `rm -rf`, `git clean -xfd` поза предикатом. Дозволено для Docker лише `docker image prune` (dangling) — і лише якщо Docker узагалі з'явиться (зараз його немає: GAP-ANALYSIS §2).
+8.1. Заборонено: `docker system prune -a`, `docker system prune --volumes`, `docker volume prune`, `Remove-Item -Recurse -Force` на коренях, `rm -rf`, `git clean -xfd` поза предикатом. Дозволено для Docker лише `docker image prune` (dangling) — і лише якщо Docker узагалі з'явиться (аудит 2026-12-08: `docker` на машині відсутній, `robocopy` присутній).
 8.2. Будь-яке видалення — через API сервісу; агент не має права видаляти нічого поза власним worktree (AGENTS.md §2.10).
 8.3. Валідація шляху перед видаленням: абсолютний шлях, `realpath` не є reparse point, префікс ∈ {`worktrees\`, `infra\state\logs\`, `infra\tmp\`, `infra\state\archive\`}, відсутність `..`, довжина в межах бюджету WT §3.4. Інакше `PATH_REJECTED`.
 8.4. Кожне видалення логується: `disk_cleanup_audit(id, at, path, kind, bytes_freed, dry_run, reason, job_id)`; без рядка аудиту видалення не відбувається.

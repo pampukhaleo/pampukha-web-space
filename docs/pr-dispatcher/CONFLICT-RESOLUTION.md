@@ -51,10 +51,10 @@ FUNCTION scan(batch):                       # SCAN-фаза; виклик: seal(
     IF isAncestor(head, "main"): exclude(member, ALREADY_MERGED); CONTINUE     # C1
     IF NOT dependencySatisfied(member): exclude(member, DEPENDENCY_BLOCKED); CONTINUE
     paths ← changedPaths(mergeBase("main", head), head)
-    FOR other IN applied_prefix:
+    FOR other IN batch.applied_members:              # уже застосовані в цьому батчі
       IF paths ∩ changedPaths(mergeBase("main", other.head), other.head) ≠ ∅:
         member.signals += FILE_OVERLAP(other.pr)                  # C2, §25
-    IF touchesCriticalPath(paths) AND NOT tryLock(addressLock(paths)): exclude(member, POLICY_BLOCKED); CONTINUE
+    IF touchesCriticalPath(paths): member.signals += NEEDS_ADDRESS_LOCK   # лок береться в APPLY (ADR-012 п.6)
     r ← mergeTree("main", head)                                       # C3, read-only
     IF r.exit = 1: exclude(member, MERGE_CONFLICT, r.conflictedPaths); CONTINUE
     IF r.exit > 1: exclude(member, CI_INFRASTRUCTURE_FAILURE); CONTINUE
