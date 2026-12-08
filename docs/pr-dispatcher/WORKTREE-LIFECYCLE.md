@@ -48,7 +48,7 @@ CREATE INDEX ix_wt_pr ON worktrees(pr_number);
 ```
 ## 3. Каталог і найменування (уточнення ADR-007)
 
-3.1. Корінь `C:\it\leonforge\worktrees\`; плаский layout `<wt-id>` = `wt-<agent>-<task>-<short-ts>` (`wt-a3-T142-8f2k`; `short-ts` — base36 від `unix/60`, монотонний у межах процесу). Це уточнює вкладений `<agent>/<task>` з ARCHITECTURE: вкладеність з'їдає бюджет довжини шляху й не дає унікальності при повторному використанні task-id.
+3.1. Корінь `C:\it\leonforge\worktrees\`; плаский layout `<wt-id>` = `wt-<agent>-<task>-<short-ts>` (`wt-a3-T142-8f2k`; `short-ts` — base36 від `unix/60`, монотонний у межах процесу). Це остаточна форма ADR-007: вкладеність `<agent>/<task>` відкинута, бо з'їдає бюджет довжини шляху й не дає унікальності при повторному використанні task-id.
 3.2. Валідація: `^wt-[a-z0-9]{1,12}-[a-z0-9]{1,16}-[0-9a-z]{4}$`; agent/task-id транслітеруються в lower-kebab; заборонені `<>:"/\|?*`, пробіли, крапка в кінці, зарезервовані `CON PRN AUX NUL COM1-9 LPT1-9`; non-ASCII НЕ ДОПУСКАЄТЬСЯ (оригінальний заголовок задачі живе в `tasks.title`, не в імені каталогу).
 3.4. MAX_PATH: корінь — 28 символів, wt-id ≤ 40 ⇒ база ≤ 68; глибокі артефакти (`node_modules\.vite\deps\…`, `test-results\…\attachments\…`) виходять за 260. Пом'якшення обов'язкові разом: (а) `git config core.longpaths true` + перевірка `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem\LongPathsEnabled=1` у preflight; (б) власний walker з префіксом `\\?\`; (в) відмова створювати шлях, довший за 240 (`PATH_TOO_LONG`); (г) жодної вкладеності `worktrees\a\b\c`; (д) символічні посилання не використовуються (немає привілеїв), junction для `node_modules` НЕ ДОПУСКАЄТЬСЯ (4.7).
 ## 4. Потік створення
