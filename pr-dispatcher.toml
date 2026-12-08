@@ -1,0 +1,93 @@
+# pr-dispatcher.toml — проєктна конфігурація інфраструктури leonforge
+# Джерело вимог: docs/pr-dispatcher/MASTER-PLAN.md §58
+# Машинні/глобальні налаштування живуть в infra/pr-dispatcher/global.toml і НЕ можуть послаблювати інваріанти нижче.
+
+[meta]
+schema_version = 1
+project = "leonforge"
+repository = "pampukhaleo/pampukha-web-space"
+product_root = 'C:\it\leonforge\repo'
+updated_at = "2026-12-08"
+
+[integration]
+mode = "custom_queue"          # ADR-001: тільки власна черга, native merge queue вимкнена
+target_branch = "main"
+auto_merge = false             # ADR-009: shadow mode до виконання умов активації
+shadow_mode = true
+require_current_ci = true
+require_integration_ci = true
+max_concurrent_merges_per_branch = 1
+infrastructure_retry_limit = 2
+agent_fix_attempt_limit = 3
+
+[batching]
+minimum_window_seconds = 60
+maximum_window_seconds = 300
+maximum_batch_size = 10
+minimum_batch_size = 1
+seal_on_test_start = true
+
+[testing]
+test_execution_location = "local"
+allow_remote_tests = false
+allow_production_tests = false
+allow_production_builds = false
+max_concurrent_test_workers = 4      # ІНВАРІАНТ: не може бути > 4
+default_test_workers_per_job = 1
+test_timeout_minutes = 20
+build_timeout_minutes = 25
+heartbeat_interval_seconds = 10
+lease_timeout_seconds = 60
+log_retention_days = 14
+artifact_retention_days = 30
+
+[ci]
+provider = "local_runner"       # ADR-002
+publish_statuses = true
+status_prefix = "prd"
+polling_interval_seconds = 60
+webhook_enabled = false         # v1: локальний polling, без відкритого порту
+
+[checks]                        # ADR-013: required checks v1
+typecheck = { command = "npx tsc -b", slots = 1, timeout_minutes = 10, required = true }
+lint = { command = "npx eslint . --max-warnings=0", slots = 1, timeout_minutes = 10, required = true }
+build = { command = "npm run build", slots = 1, timeout_minutes = 25, required = true }
+routes = { command = "node scripts/generate-routes.ts", slots = 1, timeout_minutes = 5, required = true }
+secrets = { command = "node scripts/check-secrets.mjs", slots = 1, timeout_minutes = 5, required = true }
+unit = { command = "npx vitest run", slots = 2, timeout_minutes = 15, required = false }
+e2e = { command = "npx playwright test --workers=2", slots = 2, timeout_minutes = 30, required = false }
+
+[worktrees]
+root = 'C:\it\leonforge\worktrees'
+managed_main_root = 'C:\it\leonforge\repo'   # НЕКЕРОВАНА головна копія: ніколи не видаляти
+idle_ttl_hours = 24
+cleanup_interval_minutes = 15
+dirty_warning_hours = 72
+cleanup_on_startup = true
+force_delete = false
+
+[disk]
+warning_free_gb = 30
+critical_free_gb = 15
+
+[deployment]
+environment = "production"
+target = "github_pages"        # OQ-4: залишаємо gh-pages
+pages_branch = "gh-pages"
+site_url = "https://leonforge.com"
+max_concurrent_deployments_per_environment = 1
+auto_deploy = false           # увімкнеться після W5 + ADR-009
+auto_rollback = true
+smoke_paths = ["/", "/uk/", "/en/", "/pl/", "/sitemap.xml", "/robots.txt"]
+artifact_retention_releases = 10
+
+[locks]
+order = ["repo_branch", "batch", "worktree", "test_slots", "deployment", "addresses"]
+addresses = ["db-migrations", "global-config", "shared-contracts", "deploy-config"]
+
+[security]
+allow_direct_main_push_by_agents = false
+allow_agent_production_deployment = false
+redact_secrets_in_logs = true
+api_bind = "127.0.0.1"
+api_port = 4780
