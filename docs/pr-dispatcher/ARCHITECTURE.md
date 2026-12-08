@@ -41,7 +41,7 @@
 | Тести | відсутні будь-які (немає vitest/jest/playwright/pytest) |
 | Lint | `npx eslint .` → **16 errors, 10 warnings** (не зелений) |
 | Typecheck | `npx tsc -b` → **успішно** (0 помилок) |
-| Build | `vite build` (перевірено локально, dist актуальний) |
+| Build | `npm run build` → **exit 0, 24.1 с** (vite 21.3 с + prerender 60+ маршрутів); бандл `index-*.js` 722 kB, попередження про розмір чанка |
 | Worktree | 1 (основний), реєстру worktree немає |
 | Інструменти на машині | Node 26.14, npm 11.21, pnpm 11.28, git 2.45, .NET SDK 10.0.101, `gh` 2.106 (авторизований, scopes: repo, read:org, gist, delete_repo) |
 | Відсутні інструменти | `bun`, `go`, Supabase CLI |

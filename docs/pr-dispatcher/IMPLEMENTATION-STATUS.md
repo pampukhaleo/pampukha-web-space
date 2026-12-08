@@ -20,6 +20,7 @@
 | Baseline: typecheck | ✅ зелений |
 | Baseline: lint | ❌ 16 errors |
 | Baseline: тести | ❌ відсутні |
+| Baseline: build | ✅ exit 0, 24.1 с (2026-12-08) |
 
 ---
 
@@ -95,7 +96,7 @@
 | DEBT-4 | Немає тестів → планувальнику немає що планувати | висока | W0-03 |
 | DEBT-5 | Деплой з робочої копії, без артефакту | середня | W5-01…W5-03 |
 | DEBT-6 | `bun.lockb` + `package-lock.json` | низька | W0-04 |
-| DEBT-7 | Prerender у `vite build` робить `build` довгим і крихким | середня | W1-07 (timeout 25 хв, окремий тип job) |
+| DEBT-7 | `vite build` залежить від puppeteer-пререндеру 60+ маршрутів: зараз 24 с, але чутливий до мережі/шрифтів і холодного старту | середня | W1-07 (timeout 25 хв, тип job `build`, `resource_class=heavy`) |
 | DEBT-8 | Немає health endpoint у продукту | низька | W5-04 (зовнішні smoke-перевірки замість health) |
 | DEBT-9 | 95 відкритих Dependabot-алертів (1 critical, 47 high) | висока | W0-10 |
 
