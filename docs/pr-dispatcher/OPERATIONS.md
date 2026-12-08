@@ -148,15 +148,15 @@ Auth: `$h = @{ Authorization = "Bearer $(Get-Content C:\it\leonforge\infra\state
 ### (b) Диспетчер завис
 `prd status` (таймаут або `E_RECOVERING` > 5 хв) → `Get-Content state\logs\prd-*.log -Tail 80` → `Get-Process -Id <pid> | Select CPU,StartTime` → рестарт (§2) → `prd reconcile` → `prd test-status` (усі слоти або `FREE`, або з живим PID). Очікувано: `recovery.completed=true`, `slots.used ≤ 4`, 0 нових `ORPHANED_JOB`.
 ### (c) Черга тестів голодує
-`prd test-queue` → причина: `NO_FREE_SLOTS` (4 довгі `build`) → перевірити `stale heartbeat` у `test-status`; `PAUSED` → `prd resume`; `BLOCKED_BY_DEPLOY_LOCK` → `prd deployment-status`; `DISK_CRITICAL` → (e). `test-cancel` лише для завислих (heartbeat > 5 хв **і** процесу немає).
+`prd test-queue` → причина: `NO_FREE_SLOTS` (4 довгі `build`) → перевірити `stale heartbeat` у `test-status`; `PAUSED` → `prd resume`; `BLOCKED_BY_DEPLOY_LOCK` → `prd deployment-status`; `DISK_CRITICAL` → (e). `test-cancel` лише для завислих (heartbeat > 5 хв **і** процесу немає). Очікувано: `NO_FREE_SLOTS` зникає за 1 цикл, 0 job довше за `timeout`.
 ### (d) GitHub rate limit
 `prd status` → `github.rate_limit.remaining`/`reset` → `prd pause --reason "rate limit"` → дочекатися `reset` (≤ 1 запит/хв) → перевірити, що polling не дублюється (`last_reconcile_at` монотонний) → `prd resume`. Очікувано: `403/429` у логах припиняються, backoff+jitter активний (§17).
 ### (e) Worktree розростається / диск
-`Get-PSDrive C | Select Used,Free` → `prd worktree-list --sort size` → `prd worktree-cleanup --dry-run` (перелік кандидатів і причин) → `prd worktree-cleanup --apply` → повторно `Get-PSDrive C`. Пороги §41: < 30 GB попередження, < 15 GB критично (нове не стартує). **Ніколи** не видаляти `C:\it\leonforge\repo`, `PINNED` або `CLEANUP_BLOCKED`.
+`Get-PSDrive C | Select Used,Free` → `prd worktree-list --sort size` → `prd worktree-cleanup --dry-run` (перелік кандидатів і причин) → `prd worktree-cleanup --apply` → повторно `Get-PSDrive C`. Пороги §41: < 30 GB попередження, < 15 GB критично (нове не стартує). **Ніколи** не видаляти `C:\it\leonforge\repo`, `PINNED` або `CLEANUP_BLOCKED`. Очікувано: вільно > 30 GB, 0 видалених `PINNED`/dirty.
 ### (f) Агент застряг у FIX_REQUIRED
-`prd inspect-pr 142` → `fix_attempts`; якщо ≥ `agent_fix_attempt_limit` (3, §29) → `prd hold-pr --pr 142 --reason "escalated"` → призначити іншого агента + `dsh headless` з повним діагностичним пакетом (ADR-010) → `prd release-pr --pr 142` після підтвердження.
+`prd inspect-pr 142` → `fix_attempts`; якщо ≥ `agent_fix_attempt_limit` (3, §29) → `prd hold-pr --pr 142 --reason "escalated"` → призначити іншого агента + `dsh headless` з повним діагностичним пакетом (ADR-010) → `prd release-pr --pr 142` після підтвердження. Очікувано: новий `attempt_no`, PR повертається в `QUEUED` після зелених checks.
 ### (g) Production недоступний
-`(Invoke-WebRequest https://leonforge.com -UseBasicParsing)` → код; `Resolve-DnsName leonforge.com`; `gh api repos/pampukhaleo/pampukha-web-space/pages` → `status`/`cname`; `prd deployment-status`. Причина — реліз → (a); GitHub Pages/DNS → зовнішній інцидент: `prd pause-deployments` і чекати, без «лікувальних» деплоїв.
+`(Invoke-WebRequest https://leonforge.com -UseBasicParsing)` → код; `Resolve-DnsName leonforge.com`; `gh api repos/pampukhaleo/pampukha-web-space/pages` → `status`/`cname`; `prd deployment-status`. Причина — реліз → (a); GitHub Pages/DNS → зовнішній інцидент: `prd pause-deployments` і чекати, без «лікувальних» деплоїв. Очікувано: `200` і `production.version` = останній `DEPLOYED`.
 
 ## 7. Власність і межі автономії
 
