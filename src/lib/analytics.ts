@@ -110,8 +110,12 @@ export function initPixel() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const w = window as any;
   if (w.fbq) return;
-  w.fbq = function () {
-    w.fbq.callMethod ? w.fbq.callMethod.apply(w.fbq, arguments) : w.fbq.queue.push(arguments);
+  w.fbq = function (...args: unknown[]) {
+    if (w.fbq.callMethod) {
+      w.fbq.callMethod(...args);
+    } else {
+      w.fbq.queue.push(args);
+    }
   };
   if (!w._fbq) w._fbq = w.fbq;
   w.fbq.push = w.fbq;

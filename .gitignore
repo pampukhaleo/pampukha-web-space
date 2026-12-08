@@ -24,4 +24,8 @@ dist-ssr
 *.sln
 *.sw?
 
+# Local environment: містить реальні значення (Supabase URL/ключі, GA ID).
+# Шаблон для інших — .env.example (комітиться).
+.env
 .env.local
+.env.*.local

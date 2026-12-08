@@ -2,9 +2,16 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+export interface StructuredDataItem {
+  title?: string;
+  description?: string;
+  url?: string;
+  image?: string;
+}
+
 interface StructuredDataProps {
   type: 'LocalBusiness' | 'Organization' | 'WebSite' | 'Person' | 'Service' | 'FAQPage' | 'BreadcrumbList' | 'ItemList';
-  data?: any;
+  data?: StructuredDataItem[];
 }
 
 export const StructuredData = ({ type, data }: StructuredDataProps) => {
@@ -203,7 +210,7 @@ export const StructuredData = ({ type, data }: StructuredDataProps) => {
             "description": "Portfolio of web development projects by Leonforge",
             "url": `${baseUrl}/#portfolio`,
             "numberOfItems": data?.length || 0,
-            "itemListElement": data?.map((item: any, index: number) => ({
+            "itemListElement": data?.map((item, index) => ({
               "@type": "ListItem",
               "position": index + 1,
               "name": item.title,

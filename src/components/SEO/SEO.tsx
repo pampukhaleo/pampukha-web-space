@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSEO } from '@/hooks/useSEO';
 import { StructuredData } from './StructuredData';
+import type { StructuredDataItem } from './StructuredData';
 import { MetaViewport } from './MetaViewport';
 import { PreloadResources } from './PreloadResources';
 import { PerformanceOptimizer } from './PerformanceOptimizer';
@@ -18,7 +19,7 @@ interface SEOProps {
   altPaths?: Partial<Record<Lang, string>>;
   structuredData?: Array<{
     type: 'LocalBusiness' | 'Organization' | 'WebSite' | 'Person' | 'Service' | 'FAQPage' | 'BreadcrumbList' | 'ItemList';
-    data?: any;
+    data?: StructuredDataItem[];
   }>;
 }
 

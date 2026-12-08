@@ -10,7 +10,7 @@ product_root = 'C:\it\leonforge\repo'
 updated_at = "2026-12-08"
 
 [integration]
-mode = "custom_queue"          # ADR-001: тільки власна черга, native merge queue вимкнена
+integration_mode = "custom_queue"   # ADR-001: тільки власна черга, native merge queue вимкнена
 target_branch = "main"
 auto_merge = false             # ADR-009: shadow mode до виконання умов активації
 shadow_mode = true
@@ -22,8 +22,8 @@ agent_fix_attempt_limit = 3
 max_deferrals = 3              # скільки разів PR може бути відкладений у батчі (CONFLICT-RESOLUTION §3)
 
 [batching]
-minimum_window_seconds = 60
-maximum_window_seconds = 300
+minimum_batch_window_seconds = 60
+maximum_batch_window_seconds = 300
 maximum_batch_size = 10
 minimum_batch_size = 1
 seal_on_test_start = true
@@ -46,7 +46,7 @@ log_retention_days = 14
 artifact_retention_days = 30
 
 [ci]
-provider = "local_runner"       # ADR-002
+ci_provider = "local_runner"    # ADR-002
 publish_statuses = true
 status_prefix = "prd"
 polling_interval_seconds = 60
@@ -64,15 +64,15 @@ e2e = { command = "npx playwright test --workers=2", slots = 2, timeout_minutes 
 [worktrees]
 root = 'C:\it\leonforge\worktrees'
 managed_main_root = 'C:\it\leonforge\repo'   # НЕКЕРОВАНА головна копія: ніколи не видаляти
-idle_ttl_hours = 24
-cleanup_interval_minutes = 15
-dirty_warning_hours = 72
-cleanup_on_startup = true
-force_delete = false
+worktree_idle_ttl_hours = 24
+worktree_cleanup_interval_minutes = 15
+dirty_worktree_warning_hours = 72
+worktree_cleanup_on_startup = true
+worktree_force_delete = false
 
 [disk]
-warning_free_gb = 30
-critical_free_gb = 15
+disk_warning_free_gb = 30
+disk_critical_free_gb = 15
 
 [deployment]
 environment = "production"
