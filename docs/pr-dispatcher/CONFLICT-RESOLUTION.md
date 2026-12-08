@@ -153,8 +153,8 @@ FUNCTION split(batch, failedRun):
 | `READY` (усі перевірки на актуальному HEAD) | `train-ready` | при `enqueue()` → `train-queued` |
 | `QUEUED` | `train-queued` | при `seal()` → `train-testing`; при виключенні → лейбл причини |
 | `BATCHED` / `INTEGRATION_TESTING` | `train-testing` | при merge → зняти всі; при виключенні → лейбл причини |
-| `MERGE_CONFLICT` (`MERGE_CONFLICT`) | `train-conflict` | коли новий `head_sha` проходить C3 → `train-queued` |
-| `FIX_REQUIRED` (`INTEGRATION_FAILURE`, парний `BATCH_CONFLICT`, `POLICY_BLOCKED` з боку коду) | `train-fix-required` | після нового HEAD + зелених перевірок → `train-ready` |
+| `CONFLICT` (`MERGE_CONFLICT`) | `train-conflict` | коли новий `head_sha` проходить C3 → `train-queued` |
+| `FIX_REQUIRED` (`INTEGRATION_FAILURE`, парний `BATCH_CONFLICT`) | `train-fix-required` | після нового HEAD + зелених перевірок → `train-ready` |
 | `WAITING_RETRY` / інфраструктура | `train-testing` (під час retry) | вичерпано retry → `train-blocked` |
 | `BLOCKED` (`DEPENDENCY_BLOCKED`, `POLICY_BLOCKED`, manual hold) | `train-blocked` | після зняття умови → `train-ready` |
 | `MERGED` | жодного статусного | усі статусні знімаються при merge |

@@ -88,6 +88,8 @@ Register-ScheduledTask -TaskName 'Leonforge PR Dispatcher' -Action $a -Trigger $
 | 27 | `rollback-release` | відкат на попередній реліз | `--to <release_id>`, `--reason` | повторна публікація артефакту **без перезбирання** → новий commit у `gh-pages` (без force push, §46); не відкочує необоротні міграції; не-предок `main` — лише з `--allow-non-ancestor` за рішенням власника | ⛔ |
 
 Приклади: `prd hold-pr --pr 103 --reason "чекає узгодження"`; `prd worktree-cleanup --dry-run` (потім `--apply`); `prd test-submit --type pr --worktree wt-a3-T142 --pr 142`; `prd rollback-release --to rel-20261207-003 --reason DEPLOY_ROLLBACK`.
+
+**Окремо, лише в shadow-режимі (ADR-009):** `prd merge --confirm <batch-id> --reason <text>` — єдиний дозволений спосіб записати батч у `main`, поки `auto_merge = false`. Команда не є частиною звичайного CLI-контракту §55, вимагає явного `--confirm`, людини в циклі й запису в аудит; після активації `auto_merge` вона стає недоступною.
 Auth: `$h = @{ Authorization = "Bearer $(Get-Content C:\it\leonforge\infra\state\api-token)" }`; `Invoke-RestMethod http://127.0.0.1:4780/status -Headers $h`.
 
 ## 5. Метрики та звітність (§54)

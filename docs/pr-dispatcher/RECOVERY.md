@@ -33,11 +33,13 @@
 Обов'язкові правила:
 1. `prd` **ПОВИНЕН** закомітити intent у тій самій транзакції SQLite, що й перехід стану, який дозволяє побічний ефект, і лише після `COMMIT` виконувати ефект (§49).
 2. Після ефекту intent **ПОВИНЕН** бути переведений у `APPLIED` разом із доказами: `observed_sha`, `pages_commit`, `worktree_path`, `exit_code`.
-3. Якщо процес загинув між `COMMIT` і ефектом, recovery бачить `PENDING` і **ПОВИНЕН** спершу дослідити зовнішній світ (§3 кроки S5–S8), а не повторювати дію.
+3. Якщо процес загинув між `COMMIT` і ефектом, recovery бачить `PENDING` і **ПОВИНЕН** спершу дослідити зовнішній світ (§3 кроки 5–8), а не повторювати дію.
 4. `UNKNOWN` **НЕ ПОВИНЕН** трактуватися як «не відбулося»; він знімається лише доведенням факту або рішенням оператора.
 5. Ідемпотентні ключі: merge — `sha256("merge|"+repo+"|"+batch_id+"|"+candidate_tree_sha+"|"+base_sha)`; deploy — `sha256("deploy|"+env+"|"+release_sha+"|"+artifact_checksum)`; slot — `job_id`; worktree — `worktree_id`. Повторний `INSERT` із тим самим ключем **ПОВИНЕН** бути no-op, а не другою дією.
 6. Кожна необоротна зовнішня операція **ПОВИННА** нести fencing token; екземпляр із меншим токеном **ПОВИНЕН** перерватися до ефекту. Додатковий захист merge: GitHub merge API викликається з `sha = intent.candidate_sha`, тому змінений `main` дає 409 замість подвійного merge.
 7. Merge-коміт **ПОВИНЕН** містити trailers `PRD-Intent: <uuid>` і `PRD-Batch: <id>`; deploy-коміт у `gh-pages` — штатне повідомлення `release <sha7>` ([DEPLOYMENT.md](./DEPLOYMENT.md) §4 крок 8), яке recovery зіставляє з `releases.id`. Це дозволяє довести факт через `git log --grep`, не маючи пам'яті процесу.
+
+`ABORTED` ставиться лише тоді, коли ефект доведено не відбувся **і** повтор заборонений (HEAD або база змінилися, батч скасовано, реліз відкликано); обов'язкові `abort_reason` і посилання на доказ. `ABORTED` **НЕ ПОВИНЕН** повертатися в `PENDING` — потрібен новий intent із новим ідемпотентним ключем.
 
 ## 3. Послідовність запуску (§50)
 
@@ -51,9 +53,9 @@
 6. **Перевірити батчі.** Для кожного батчу в `BATCHED|INTEGRATION_TESTING|MERGING`: чи існує `integration/train-*` (`git rev-parse --verify`), чи досяжний кандидат, чи відомий номер службового PR; якщо є `MERGE`-intent у `PENDING` → §5; якщо етап (`batches.stage`: `SEALED→BUILT→TESTING→TESTED→MERGING→MERGED`) відомий і `base_sha = main` і HEAD-и не змінилися → продовжити з цього етапу; якщо `base_sha ≠ main` → `STALE`, перезібрати на новій базі, результати відкинути.
 7. **Перевірити worktree.** §7. Розбіжність: реєстр і `git worktree list --porcelain` не збігаються → діяти за таблицею §7, нічого не видаляти без доведення безпеки (§37).
 8. **Перевірити deployment.** §6. Розбіжність: `DEPLOYING` без підтвердженого результату → `DEPLOY_UNKNOWN`, черга релізів блокується.
-9. **Відновити події та watchers.** Обробити спул `events/inbound/*.json` (ідемпотентно, §8), перевести необроблені записи `events` у чергу, підняти 60-секундний sweep (§17).
-10. **Відновити watchers, потім черги.** Увімкнути доставку подій агентам; запустити scheduler (лише якщо `effective_capacity ≥ required_slots`), batcher `tick()`, чергу релізів (лише якщо немає `DEPLOY_UNKNOWN` і немає чужого deployment-локу).
-11. **Зафіксувати завершення.** Записати `system_state.last_recovery_at` і `recovery_report` (скільки слотів відновлено, скільки worktree усиновлено, скільки intent-ів закрито), емітувати подію `RECOVERY_COMPLETED`; статус лишається `PAUSED`, якщо хоч один крок дав `PAUSED`.
+9. **Відновити події та спостереження.** Обробити спул `events/inbound/*.json` (ідемпотентно, §8), перевести необроблені записи `events` у чергу, підняти 60-секундний sweep (§17), увімкнути доставку подій агентам.
+10. **Продовжити обробку черг.** Запустити scheduler (лише якщо `effective_capacity ≥ required_slots`), batcher `tick()`, чергу релізів (лише якщо немає `DEPLOY_UNKNOWN` і немає чужого deployment-локу). Жодна черга не стартує, поки попередній крок дав `PAUSED`.
+11. **Зафіксувати завершення.** Записати `recovery.completed = true`, `system_state.last_recovery_at` і `recovery_report` (скільки слотів відновлено, скільки worktree усиновлено, скільки intent-ів закрито), емітувати подію `RECOVERY_COMPLETED`. До цього моменту команди запису відхиляються з `E_RECOVERING` ([OPERATIONS.md](./OPERATIONS.md) §2); статус лишається `PAUSED`, якщо хоч один крок дав `PAUSED`.
 
 ## 4. Реконструкція слотів
 
@@ -106,7 +108,7 @@
 ## 8. Відновлення подій і webhook
 
 Спул пишеться до обробки: сирий payload → `infra/state/events/inbound/<X-GitHub-Delivery>.json`, потім `processed_events(event_id PK, delivery_id, processed_at)`.
-Типи збоїв: **дубль** — той самий `delivery_id` або той самий `event_id` → no-op; для status-подій додатковий природний ключ `(pr, sha, context, state, updated_at)`; **пропущене** — 60-секундний sweep + повний snapshot при старті (S5, S9) відтворює стан; **порядок** — інкрементальні патчі не застосовуються, кожна подія перечитує snapshot PR, а подія з `created_at`, старішим за `pull_requests.last_event_at`, ігнорується; **підробка** — обов'язкова перевірка `X-Hub-Signature-256` (HMAC, секрет у змінній середовища, не в репозиторії), інакше 401 + incident; **недоступність** — polling-режим (§17), той самий reconcile-код.
+Типи збоїв: **дубль** — той самий `delivery_id` або той самий `event_id` → no-op; для status-подій додатковий природний ключ `(pr, sha, context, state, updated_at)`; **пропущене** — 60-секундний sweep + повний snapshot при старті (§3 кроки 5 і 9) відтворює стан; **порядок** — інкрементальні патчі не застосовуються, кожна подія перечитує snapshot PR, а подія з `created_at`, старішим за `pull_requests.last_event_at`, ігнорується; **підробка** — обов'язкова перевірка `X-Hub-Signature-256` (HMAC, секрет у змінній середовища, не в репозиторії), інакше 401 + incident; **недоступність** — polling-режим (§17), той самий reconcile-код.
 
 | Подія | Ключ ідемпотентності | Ідемпотентна дія |
 |---|---|---|
@@ -119,7 +121,7 @@
 ## 9. Захист від crash-loop
 
 1. `service_starts(started_at, exit_code, reason)`; понад 3 старти за 10 хвилин → `system_state.mode = PAUSED_CRASH_LOOP`.
-2. У цьому режимі `prd` **ПОВИНЕН** завершуватися негайно, не виконуючи жодного побічного ефекту (жодних merge, deploy, запусків тестів, змін лейблів), доки власник не виконає `prd resume --force` (запис у журнал аудиту).
+2. У цьому режимі `prd` **ПОВИНЕН** завершуватися негайно, не виконуючи жодного побічного ефекту (жодних merge, deploy, запусків тестів, змін лейблів), доки власник явно не виконає `prd resume --force` — вихід із safe-mode, журналюється ([OPERATIONS.md](./OPERATIONS.md) §CLI).
 3. Circuit breaker: `CLOSED → OPEN` (3 збої), `OPEN → HALF_OPEN` після `cooldown_minutes` (типово 30) — один пробний старт; повторний збій → `OPEN` із експоненційним backoff до 6 годин. У `HALF_OPEN` необоротні операції заборонені (§48).
 4. Повідомлення власнику: incident `CRITICAL` у БД, файл події `OWNER_NOTIFICATION` у `infra/state/events/`, відображення в `prd status` (режим, причина, час останнього збою). Інші канали — лише якщо налаштовані окремо.
 5. Після успішного старту без збоїв 10 хвилин — лічильник стартів скидається, режим повертається в `CLOSED`.
@@ -135,7 +137,7 @@
 | `CP3 after_integration_pr` | службовий PR створено, тести не стартували | батч продовжує з етапу `BUILT`; PR не дублюється | той самий `[PR TRAIN] Batch NNN` |
 | `CP4 after_merge` | merge-коміт у `main`, верифікації немає | §5: `--is-ancestor` → `APPLIED`, PR закриваються, deploy розблоковується | PR стає `MERGED` без фальшивого повідомлення |
 | `CP5 before_merge_verify` | тести завершено, верифікація не почалась | результат застосовано лише за незмінних `base_sha`/HEAD, далі §7-цикл | без повторного повного тестування |
-| `CP6 during_deploy` | `gh-pages` запушено, підтвердження немає | §6: `pages/builds/latest` + HTTP-хеш → `DEPLOYED` або `DEPLOY_UNKNOWN` | сайт доступний; черга релізів не дублює deploy |
+| `CP6 during_deploy` | `gh-pages` запушено, підтвердження немає | §6: `pages/builds/latest` + fingerprint `assets/index-<hash>.js` → `DEPLOYED` або `DEPLOY_UNKNOWN` | сайт доступний; черга релізів не дублює deploy |
 
 | Пункт | Сценарій | Тест-ID | Критерій |
 |---|---|---|---|
@@ -154,13 +156,13 @@
 
 | Команда | Що показує |
 |---|---|
-| `prd status --json` | режим (`OK/DEGRADED/PAUSED/PAUSED_CRASH_LOOP`), слоти, `effective_capacity`, активний батч, скільки `DEPLOY_UNKNOWN` |
-| `Get-ChildItem C:\it\leonforge\infra\state\locks\*` | які блокування існують; за `LastWriteTime` видно застряглі (heartbeat 15 с) |
+| `prd status [--json]` | режим (`OK/DEGRADED/PAUSED/PAUSED_CRASH_LOOP`), слоти, `effective_capacity`, активний батч, скільки `DEPLOY_UNKNOWN` |
+| `Get-ChildItem C:\it\leonforge\infra\state\prd.lock, C:\it\leonforge\infra\state\locks\*` | чи живий єдиний інстанс (`prd.lock`) і які блокування є; за `LastWriteTime` видно застряглі (heartbeat 15 с) |
 | `Get-CimInstance Win32_Process -Filter "Name='runhost.exe' OR Name='node.exe'" \| Select-Object ProcessId,ParentProcessId,CommandLine` | реальні тестові процеси; зіставити зі слотами — чи є `UNKNOWN`, чи є чужі процеси |
-| `prd test-status --job <id>` / `prd test-cancel --job <id> --force-kill` | стан конкретної задачі; підтверджене фізичне знищення дерева процесів (звільнення слота) |
+| `prd test-status --job <id>` / `prd test-cancel --job <id> --reason "..."` | стан конкретної задачі; після підтвердженого фізичного знищення дерева процесів — звільнення слота |
 | `git -C C:\it\leonforge\repo rev-parse main origin/main` + `git -C C:\it\leonforge\repo log --oneline -n 5 --grep "PRD-Intent"` | чи є незакомічений у БД merge; чи збігається локальний `main` із `origin/main` |
 | `prd inspect-batch <batch-id> --json` | етап батчу, склад, `excluded`, використаний бюджет діагностики |
-| `gh api repos/pampukhaleo/pampukha-web-space/pages/builds/latest --jq '{status,commit,created_at}'` | що фактично збудував GitHub Pages; порівняти з `releases.pages_commit` |
+| `gh api repos/pampukhaleo/pampukha-web-space/pages/builds/latest --jq '{status,commit,created_at}'` | що фактично збудував GitHub Pages; порівняти з очікуваним `gh-pages`-комітом релізу в `deployments` |
 | `git -C C:\it\leonforge\repo worktree list --porcelain` | фактичні worktree; зіставити з `prd worktree-list` |
 | `Invoke-WebRequest https://leonforge.com/ -Method Head -UseBasicParsing` | доступність production; для хешу — `Invoke-WebRequest -OutFile` і `Get-FileHash -Algorithm SHA256` |
 | `Get-Content C:\it\leonforge\infra\state\logs\prd-*.log -Tail 80` | останні рішення recovery та причини `PAUSED`; `recovery.completed`, `slots.used`, `ORPHANED_JOB` ([OPERATIONS.md](./OPERATIONS.md) §1) |
