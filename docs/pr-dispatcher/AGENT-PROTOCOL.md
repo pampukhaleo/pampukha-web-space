@@ -1,6 +1,6 @@
 # AGENT-PROTOCOL — протокол агентів і подій
 
-Джерело: MASTER-PLAN §25–29. Робочі інструкції агента: [../AGENTS.md](../AGENTS.md). Правила диспетчера: [DISPATCHER-RULES.md](./DISPATCHER-RULES.md).
+Джерело: MASTER-PLAN §25–29. Робочі інструкції агента: [../../AGENTS.md](../../AGENTS.md). Правила диспетчера: [DISPATCHER-RULES.md](./DISPATCHER-RULES.md).
 
 ---
 
