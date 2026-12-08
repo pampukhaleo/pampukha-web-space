@@ -107,6 +107,7 @@
 | ADR-012 | **Черговість блокувань**: repo+branch → batch → worktree → slots → deployment | §47: єдиний порядок проти deadlock. |
 | ADR-013 | **Обов'язкові перевірки v1**: `typecheck`, `lint`, `build`, `routes`, `secrets` | Наявні й локальні; `lint` спершу треба зробити зеленим (W0-02). Unit/e2e додаються в W2. |
 | ADR-014 | **`prd` працює як Windows-служба через Task Scheduler** (не як служба Windows) | Простіше, без прав адміністратора, відновлення після перезавантаження (§50). |
+| ADR-015 | **v1: 0 approvals + обов'язковий self-review checklist; після App (W6) — 1 approval від бота; high-risk шляхи — завжди людина** | §15 вимагає review, але власник не може апрувити власний PR. |
 
 ---
 
@@ -142,7 +143,9 @@
 
 ## 6. Схема стану (SQLite, основне)
 
-`repositories`, `pull_requests`, `pr_transitions`, `sessions`, `tasks`, `test_jobs`, `test_slots`, `results_cache`, `worktrees`, `batches`, `batch_members`, `labels_state`, `events`, `locks`, `releases`, `deployments`, `incidents`, `metric_samples`.
+`repositories`, `pull_requests`, `pr_transitions`, `sessions`, `tasks`, `test_jobs`, `job_transitions`, `test_slots`, `results_cache`, `worktrees`, `batches`, `batch_members`, `labels_state`, `events`, `processed_events`, `intents`, `locks`, `releases`, `deployments`, `incidents`, `metric_samples`, `service_starts`.
+
+`intents` — write-ahead журнал необоротних зовнішніх операцій (merge, deploy, slot reserve, worktree create). Кожен намір пишеться в тій самій транзакції, що й дозвіл на побічний ефект, має `idempotency_key` (унікальний), `fencing_token` і стан `PENDING → APPLIED | ABORTED | UNKNOWN`; відновлення після збою спирається саме на нього, а не на повторне виконання дії ([RECOVERY.md](./RECOVERY.md) §2).
 
 Кожна таблиця-сутність має `id`, `created_at`, `updated_at`, `version` (optimistic locking). Переходи станів пишуться в `pr_transitions` з `reason_code`, `head_sha`, `base_sha`, `agent_id`, `batch_id` (§16). Події — в `events` з `event_id` (UUID) для ідемпотентності (§17).
 

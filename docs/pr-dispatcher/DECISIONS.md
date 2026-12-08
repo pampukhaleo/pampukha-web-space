@@ -189,3 +189,21 @@ Unit-тести (Vitest) і E2E (Playwright) додаються в W2 і ста�
 **Статус:** прийнято.
 
 **Рішення.** Task Scheduler, тригер «At log on» + «At startup» (з затримкою 30 с), дія — `node dist/main.js --service`. Сервіс пише heartbeat у БД; при старті виконує §50 recovery. Окрема служба Windows не створюється (не потрібні адмін-права).
+
+---
+
+## ADR-015 — Політика review у v1: self-review checklist, не «0 approvals»
+
+**Статус:** прийнято.
+
+**Контекст.** §15 вимагає «виконані обов'язкові review requirements», але власник — єдина людина й не може апрувити власний PR на GitHub. Варіант «0 approvals» формально задовольняє API, але прибирає будь-який контроль якості; варіант «1 approval» блокує всі PR до появи другої ідентичності.
+
+**Рішення.**
+1. v1 (`main-protection` ruleset): `required_approving_review_count = 0`.
+2. Замість апруву — **обов'язковий self-review checklist** у PR-шаблоні (що змінено / навіщо / як перевірено / ризики / відкат) + required checks + `prd` не приймає PR у чергу, якщо чекліст незаповнений (перевірка наявності секцій у тілі PR — W3-04).
+3. Після GitHub App (W6-01): `required_approving_review_count = 1`, де апрув дає bot-ідентичність `leonforge-dispatcher` після власних перевірок, а людина лишає апрув лише для змін категорії «high-risk» (deploy-конфіг, міграції, security).
+4. Класифікація high-risk шляхів (`pr-dispatcher.toml`, `supabase/migrations/**`, `.github/**`, `scripts/check-secrets*`) потребує ручного апруву людини **завжди**, незалежно від App.
+
+**Наслідки.** (+) Контроль є вже в v1, без другої ідентичності. (+) Після W6 — справжній подвійний контроль. (−) Checklist можна заповнити формально; компенсація — required checks і post-hoc аудит.
+
+**Відкинуто.** «0 approvals без checklist» (немає контролю), «1 approval з першого дня» (блокує роботу), «апрув власника самим собою» (GitHub не дозволяє).

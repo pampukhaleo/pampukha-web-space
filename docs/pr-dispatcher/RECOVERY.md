@@ -32,7 +32,7 @@
 
 Обов'язкові правила:
 1. `prd` **ПОВИНЕН** закомітити intent у тій самій транзакції SQLite, що й перехід стану, який дозволяє побічний ефект, і лише після `COMMIT` виконувати ефект (§49).
-2. Після ефекту intent **ПОВИНЕН** бути переведений у `APPLIED` разом із доказами: `observed_sha`, `pages_commit`, `worktree_path`, `exit_code`.
+2. Після ефекту intent **ПОВИНЕН** бути переведений у `APPLIED` разом із доказами: `observed_sha`, `gh_pages_commit`, `worktree_path`, `exit_code`, `pages_build_status`.
 3. Якщо процес загинув між `COMMIT` і ефектом, recovery бачить `PENDING` і **ПОВИНЕН** спершу дослідити зовнішній світ (§3 кроки 5–8), а не повторювати дію.
 4. `UNKNOWN` **НЕ ПОВИНЕН** трактуватися як «не відбулося»; він знімається лише доведенням факту або рішенням оператора.
 5. Ідемпотентні ключі: merge — `sha256("merge|"+repo+"|"+batch_id+"|"+candidate_tree_sha+"|"+base_sha)`; deploy — `sha256("deploy|"+env+"|"+release_sha+"|"+artifact_checksum)`; slot — `job_id`; worktree — `worktree_id`. Повторний `INSERT` із тим самим ключем **ПОВИНЕН** бути no-op, а не другою дією.

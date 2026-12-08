@@ -140,7 +140,7 @@ FUNCTION split(batch, failedRun):
 ## 7. Верифікація реальної інтеграції (§22)
 
 Після merge у `main` диспетчер **ПОВИНЕН** виконати, в такому порядку:
-1. `git -C C:\it\leonforge\repo fetch origin` і `git rev-parse HEAD` — зафіксувати `main_after`.
+1. `git -C C:\it\leonforge\repo fetch origin` і `git rev-parse origin/main` — зафіксувати `main_after` (та сама команда, що в [DEPLOYMENT.md](./DEPLOYMENT.md) §4 крок 1).
 2. Для **кожного** члена: `git merge-base --is-ancestor <pr_head> main_after` → exit 0 обов'язковий. Це єдина підстава вважати PR інтегрованим.
 3. Еквівалентність дерева: `git rev-parse <tested_candidate>^{tree}` = `git rev-parse main_after^{tree}` (для `--no-ff` merge кандидата на ту саму базу дерево мусить збігатися; додатково `git diff --quiet <tested_candidate> main_after`).
 4. Якщо дерева різні: **НЕ** закривати PR, **НЕ** писати повідомлення про merge; стан батчу `MERGE_UNVERIFIED`, incident. Далі: якщо `main_after` містить кандидата і лише пізніші незалежні merge — перевірити, що їхні змінені шляхи не перетинаються з членами батчу, і підтвердити; інакше — перезібрати батч на `main_after` і повторити інтеграцію.

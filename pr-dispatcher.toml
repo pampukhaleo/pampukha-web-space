@@ -19,6 +19,7 @@ require_integration_ci = true
 max_concurrent_merges_per_branch = 1
 infrastructure_retry_limit = 2
 agent_fix_attempt_limit = 3
+max_deferrals = 3              # скільки разів PR може бути відкладений у батчі (CONFLICT-RESOLUTION §3)
 
 [batching]
 minimum_window_seconds = 60
@@ -26,6 +27,7 @@ maximum_window_seconds = 300
 maximum_batch_size = 10
 minimum_batch_size = 1
 seal_on_test_start = true
+diagnostic_budget_runs = 6     # обмежений бюджет діагностичних прогонів на батч (§31), усі — з пулу 4 слотів
 
 [testing]
 test_execution_location = "local"
@@ -38,6 +40,8 @@ test_timeout_minutes = 20
 build_timeout_minutes = 25
 heartbeat_interval_seconds = 10
 lease_timeout_seconds = 60
+slot_unknown_grace_seconds = 60         # очікування фізичного підтвердження перед ескалацією
+slot_unknown_escalation_minutes = 15    # коли слот UNKNOWN ескалюється власнику (§48)
 log_retention_days = 14
 artifact_retention_days = 30
 

@@ -49,7 +49,7 @@ Session:        <session_id>
 | 2 | Отримати/створити worktree | `prd worktree-inspect` → `wt-id` |
 | 3 | Гілка від актуального `main` | `git rev-parse main` зафіксовано |
 | 4 | Розробка | коміти в `agent/<id>/<task>` |
-| 5 | Запросити тестування | `prd test submit` → `job-id` |
+| 5 | Запросити тестування | `prd test-submit` → `job-id` |
 | 6 | Виправити помилки | повторний submit до зеленого |
 | 7 | Створити/оновити PR | PR number |
 | 8 | Дочекатися required checks | статуси `prd/*` = success на HEAD |
