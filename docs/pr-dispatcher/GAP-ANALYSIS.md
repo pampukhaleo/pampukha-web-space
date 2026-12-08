@@ -22,7 +22,7 @@
 | §42–46 Deployment Controller | **PARTIAL** | Є ручний `npm run deploy` → gh-pages; контролера, релізів, rollback немає |
 | §47–50 Блокування, stale workers, State Store, recovery | **MISSING** | Немає стану, немає блокувань |
 | §51–55 Моніторинг, метрики, керуючі команди | **MISSING** | Немає CLI/API |
-| §56–57 Безпека й розподіл повноважень | **MISSING + порушення** | `.env` закомічений у публічний репо; `main` не захищена |
+| §56–57 Безпека й розподіл повноважень | **PARTIAL** | `.env` поза git (SEC-S1 закрито, реальних секретів не було), `prd/secrets` працює; `main` досі не захищена, повноваження не розділені |
 | §58 Єдина конфігурація | **PARTIAL** | Файл створено цим пакетом; валідації немає |
 | §59 Документація (17 документів) | **DONE (док.)** | 18 документів + `AGENTS.md` створено й звірено; актуалізація — разом із кодом |
 | §60–64 Приймальні тести | **NOT RUN** | Немає що тестувати |
@@ -113,15 +113,17 @@
 
 | ID | Знахідка | Вплив | Дія |
 |---|---|---|---|
-| PROD-1 | Lint червоний: 16 errors (`src/lib/logger.ts` — 6×`no-explicit-any`, `src/lib/analytics.ts` — `no-unused-expressions`/`prefer-spread`/`prefer-rest-params`, `tailwind.config.ts` — 2×`no-require-imports`, інші) | `prd/lint` не може бути required | W0-02: виправити без зміни поведінки |
-| PROD-2 | 0 тестів | немає що планувати Scheduler-у | W0-03: Vitest + smoke-тести на критичні модулі |
-| PROD-3 | Немає `.env.example`; `.env` у git | витік секретів, неможливо відтворити build | W0-01 + SEC-S1 |
-| PROD-4 | `bun.lockb` + `package-lock.json` одночасно | неоднозначні залежності → різні результати збірок | W0-04: залишити один lock-файл |
+| ~~PROD-1~~ | Lint червоний: 16 errors | `prd/lint` не міг бути required | ✅ **закрито W0-02**: 0 errors, 0 warnings |
+| ~~PROD-2~~ | 0 тестів | немає що планувати Scheduler-у | ✅ **закрито W0-03**: 28 тестів у продукті + 16 в infra |
+| ~~PROD-3~~ | Немає `.env.example`; `.env` у git | неможливо відтворити build | ✅ **закрито W0-01**: `.env` поза git, `.env.example` доданий. Уточнення: реальних секретів не було — значення публічні за задумом (Measurement ID + anon-ключ) |
+| ~~PROD-4~~ | `bun.lockb` + `package-lock.json` одночасно | різні результати збірок | ✅ **закрито W0-04**: лишився `package-lock.json` |
 | PROD-5 | `dist/` у робочій копії (gitignored), деплой з робочої копії | неможливо довести, що розгорнуто протестований артефакт | W5: deploy лише з артефакту |
 | PROD-6 | `main` не захищена, немає PR-процесу | будь-який агент може зламати прод-гілку | W0-06 → branch protection після W1-08 |
 | PROD-7 | Prerender через puppeteer у `vite build` | Зараз 24 с, але чутливий до холодного старту/мережі; потребує власного таймауту й слота | W1: timeout 25 хв, тип job `build`, `resource_class=heavy` |
 | PROD-8 | Supabase CLI не встановлено, міграції не автоматизовані | неможливо перевірити міграції локально | W5: `supabase start` + validate у контейнері або локальній БД |
-| PROD-9 | Dependabot: **95 відкритих уразливостей** (1 critical, 47 high, 41 medium, 6 low). Критична — `cross-spawn` (command injection на Windows, transitive). У рантайм-бандл потрапляють зокрема `react-router-dom` / `@remix-run/router` (XSS via open redirects), `postcss`, `lodash`, `minimatch` | ланцюг постачання; частина — build-time, частина — у клієнтському бандлі | W0-10: тріаж `npm audit`, пріоритет рантайм-пакетів, оновлення, додати `prd/audit` як необов'язкову перевірку |
+| PROD-9 | Dependabot: 95 алертів; `npm audit` — 38 (4 critical, 18 high) | ланцюг постачання | ⚠️ **частково W0-10**: 38→20 (prod 18→7), `cross-spawn` усунено. Залишок вимагає мажорних апгрейдів → W2-08 |
+| PROD-10 | Два джерела правди для Supabase-конфігу: значення і в `.env`, і захардкожені в `src/integrations/supabase/client.ts` | ротація вимагає правки коду; неясно, яке значення чинне | W2-08: перейти на `import.meta.env` |
+| PROD-11 | Змінна `VITE_..._GOOGLE_ANALYTICS_API_KEY` містить GA4 Measurement ID — назва вводить в оману й провокує хибну тривогу про витік | низька, але вже спричинила неправильний висновок в аудиті | W2-08: перейменувати в `VITE_GA_MEASUREMENT_ID` |
 
 ---
 
