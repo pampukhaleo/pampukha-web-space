@@ -121,6 +121,7 @@
 | PROD-6 | `main` не захищена, немає PR-процесу | будь-який агент може зламати прод-гілку | W0-06 → branch protection після W1-08 |
 | PROD-7 | Prerender через puppeteer у `vite build` | `build` довгий і крихкий → потрібен власний таймаут і слот | W1: timeout 20 хв, окремий пріоритет |
 | PROD-8 | Supabase CLI не встановлено, міграції не автоматизовані | неможливо перевірити міграції локально | W5: `supabase start` + validate у контейнері або локальній БД |
+| PROD-9 | Dependabot: **95 відкритих уразливостей** (1 critical, 47 high, 41 medium, 6 low). Критична — `cross-spawn` (command injection на Windows, transitive). У рантайм-бандл потрапляють зокрема `react-router-dom` / `@remix-run/router` (XSS via open redirects), `postcss`, `lodash`, `minimatch` | ланцюг постачання; частина — build-time, частина — у клієнтському бандлі | W0-10: тріаж `npm audit`, пріоритет рантайм-пакетів, оновлення, додати `prd/audit` як необов'язкову перевірку |
 
 ---
 

@@ -35,6 +35,7 @@
 | W0-07 | **Скрипт `prd/secrets`:** перевірка «немає `.env` у git», «немає `gho_`, `sk-`, `service_role` у diff» | — | Скрипт запускається локально, повертає 0/1; сам покритий тестом | 0.5 |
 | W0-08 | **Baseline ресурсів:** виміряти CPU/RAM/диск, зафіксувати пороги §41 під реальний диск | — | Таблиця в `DISK-MANAGEMENT.md`, значення в `pr-dispatcher.toml` | 0.25 |
 | W0-09 | **Проєктна структура інфри:** `C:\it\leonforge\infra\pr-dispatcher` із `package.json`, `tsconfig`, `src/`, `test/`, `.gitignore`, README | — | `npm run build` і `npm test` у infra-проєкті проходять | 0.5 |
+| W0-10 | **Безпека залежностей:** тріаж 95 Dependabot-алертів (1 critical `cross-spawn`, 47 high). Пріоритет — пакети, що потрапляють у клієнтський бандл (`react-router-dom`/`@remix-run/router`, `postcss`, `lodash`); dev/build-only — окремо. Оновлення в межах semver, регресійна перевірка через `npm run build` + smoke | W0-04 | `npm audit --omit=dev` без critical/high у рантайм-залежностях; решта — з письмовим обґрунтуванням у `SECURITY.md` | 1 |
 
 **Ворота W0:** lint зелений, tsc зелений, `npm ci` працює, секрети поза git, лейбли створені. Без цього W1 не починається (інакше планувальник керуватиме червоною збіркою).
 

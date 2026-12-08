@@ -13,7 +13,7 @@
 | Показник | Значення |
 |---|---|
 | Хвилі завершено | 0 / 7 |
-| Задач завершено | 0 / 57 |
+| Задач завершено | 0 / 58 |
 | Критеріїв Definition of Done (§73) виконано | 0 / 27 |
 | Працюючих компонентів інфраструктури | 0 / 5 (LTS, Dispatcher, Watcher, Worktree Mgr, Deploy Ctl) |
 | Приймальних сценаріїв пройдено | 0 / 63 |
@@ -54,7 +54,7 @@
 
 ## 3. Дошки задач
 
-### W0 — Baseline & guardrails (0/9)
+### W0 — Baseline & guardrails (0/10)
 | ID | Задача | Стан | Доказ |
 |---|---|---|---|
 | W0-01 | Секрети поза git + ротація ключа | ⬜ | `git ls-files` без `.env` |
@@ -66,6 +66,7 @@
 | W0-07 | Скрипт `prd/secrets` | ⬜ | скрипт + тест |
 | W0-08 | Baseline ресурсів машини | ⬜ | таблиця в DISK-MANAGEMENT.md |
 | W0-09 | Структура infra-проєкту | ⬜ | `npm run build` у infra |
+| W0-10 | Безпека залежностей (95 алертів) | ⬜ | `npm audit --omit=dev` без critical/high у рантаймі |
 
 ### W1 — Local Test Scheduler (0/12) · W2 — Worktree Manager (0/7) · W3 — Dispatcher (0/13) · W4 — Watcher (0/5) · W5 — Deploy (0/8) · W6 — Hardening (0/9)
 Деталі задач — у [WORK-BREAKDOWN.md](./WORK-BREAKDOWN.md). Усі — ⬜ не почато.
@@ -96,6 +97,7 @@
 | DEBT-6 | `bun.lockb` + `package-lock.json` | низька | W0-04 |
 | DEBT-7 | Prerender у `vite build` робить `build` довгим і крихким | середня | W1-07 (timeout 25 хв, окремий тип job) |
 | DEBT-8 | Немає health endpoint у продукту | низька | W5-04 (зовнішні smoke-перевірки замість health) |
+| DEBT-9 | 95 відкритих Dependabot-алертів (1 critical, 47 high) | висока | W0-10 |
 
 ---
 

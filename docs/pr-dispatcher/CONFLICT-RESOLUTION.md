@@ -75,7 +75,7 @@ FUNCTION scan(batch):                       # SCAN-фаза; виклик: seal(
 
 Конфігурація: `diagnostic_budget_runs` (типово 6), `diagnostic_budget_minutes` (типово 30), `infrastructure_retry_limit = 2` (§58). **Усі** діагностичні прогони — звичайні `test_jobs` з `priority = P1` і `required_slots = 1`, вони **ПОВИННІ** резервувати слоти з єдиного пулу 4 (§6) і **НЕ ПОВИННІ** мати окремого пулу.
 
-1. Класифікувати помилку: інфраструктурна (C5-негатив без тестового виводу, kill, timeout) чи відтворювана (падіння на конкретному кроці).
+1. Класифікувати помилку: інфраструктурна (падіння без тестового виводу, kill, timeout, відсутній лог) чи відтворювана (стабільне падіння на конкретному кроці).
 2. Інфраструктурну — повторити той самий склад ≤ 2 разів; далі `MANUAL_INTERVENTION`.
 3. Відтворювану — зафіксувати склад батчу (`seal()` уже виконано, склад не змінюється, §19).
 4. Перевірити same-base: `revParse(main) = batch.base_sha`. Якщо ні — поділ **скасувати**, батч перезібрати на новій базі (§6, §22); діагностувати проти зміненого `main` заборонено.
@@ -104,8 +104,8 @@ FUNCTION split(batch, failedRun):
       ELSE IF r = PASS: healthy += half
       ELSE: bad += half; MARK(UNKNOWN_ATTRIBUTION)                # без звинувачень
   IF budget ≤ 0 AND (stack ≠ ∅ OR bad ≠ ∅): MARK MANUAL_INTERVENTION; incident(...)
-  IF healthy ≠ ∅ AND probe(full = healthy ∪ bad) = FAIL: MARK BATCH_CONFLICT(healthy, bad)
-  quarantine(bad); RETURN healthy                                 # → re-verify final composition
+  IF bad = ∅ AND |healthy| > 1: MARK BATCH_CONFLICT(healthy)      # обидві половини зелені, повний склад — ні (§31 п.6–7)
+  quarantine(bad); RETURN healthy                                 # далі — перевірка ОСТАТОЧНОГО складу (§31 п.8)
 ```
 
 ## 5. Протокол виправлення, що доставляється агенту (§29)

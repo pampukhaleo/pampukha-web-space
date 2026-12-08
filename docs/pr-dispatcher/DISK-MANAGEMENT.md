@@ -113,7 +113,7 @@
 |---|---|
 | npm/pnpm store (`%LOCALAPPDATA%\npm-cache`) — read-mostly, цілісність через cacache | `node_modules` між одночасно активними агентами (мутація, postinstall) |
 | Playwright/puppeteer бінарники браузерів (read-only для job) | `dist/`, `build/`, будь-який output-каталог (заборона §41) |
-| SQLite-схема міграцій (спільний файл, один writer) | Тестові БД (кожен job — власна, §10) |
+| SQLite-схема міграцій (спільний файл, один writer) | Тестові БД (кожен job — власна, §10 MASTER-PLAN) |
 | Кеш результатів перевірок за `(sha,tree,config,deps_lock,env)` | Діапазони портів і тимчасові каталоги job |
 | Docker-образи базові (pull-once) | Docker volumes з даними, `supabase_db_*` |
 
